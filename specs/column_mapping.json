@@ -1,0 +1,232 @@
+{
+  "ethalon_column_count": 38,
+  "input_column_count": 44,
+  "mapping_rules": [
+    {
+      "et_idx": 0,
+      "et_name": "Номер отправления ИМ",
+      "src": "input",
+      "in_idx": 1
+    },
+    {
+      "et_idx": 1,
+      "et_name": "Номер пломбы",
+      "src": "null"
+    },
+    {
+      "et_idx": 2,
+      "et_name": "ФИО получателя",
+      "src": "input",
+      "in_idx": 5
+    },
+    {
+      "et_idx": 3,
+      "et_name": "Фамилия ",
+      "src": "input",
+      "in_idx": 20,
+      "note": "if empty split ФИО[5]"
+    },
+    {
+      "et_idx": 4,
+      "et_name": "Имя",
+      "src": "input",
+      "in_idx": 21,
+      "note": "if empty split ФИО[5]"
+    },
+    {
+      "et_idx": 5,
+      "et_name": "Отчество",
+      "src": "input",
+      "in_idx": 22,
+      "note": "if empty split ФИО[5]"
+    },
+    {
+      "et_idx": 6,
+      "et_name": "Индекс",
+      "src": "input",
+      "in_idx": 7
+    },
+    {
+      "et_idx": 7,
+      "et_name": "Область",
+      "src": "input",
+      "in_idx": 8
+    },
+    {
+      "et_idx": 8,
+      "et_name": "Город",
+      "src": "input",
+      "in_idx": 9
+    },
+    {
+      "et_idx": 9,
+      "et_name": "Адрес получателя",
+      "src": "input",
+      "in_idx": 10
+    },
+    {
+      "et_idx": 10,
+      "et_name": "Телефон",
+      "src": "input",
+      "in_idx": 11
+    },
+    {
+      "et_idx": 11,
+      "et_name": "Емейл",
+      "src": "input",
+      "in_idx": 12
+    },
+    {
+      "et_idx": 12,
+      "et_name": "Серияпаспорта",
+      "src": "input",
+      "in_idx": 14
+    },
+    {
+      "et_idx": 13,
+      "et_name": "Номер паспорта",
+      "src": "input",
+      "in_idx": 15
+    },
+    {
+      "et_idx": 14,
+      "et_name": "Дата выдачи",
+      "src": "input",
+      "in_idx": 16
+    },
+    {
+      "et_idx": 15,
+      "et_name": "Орган выдачи",
+      "src": "input",
+      "in_idx": 17
+    },
+    {
+      "et_idx": 16,
+      "et_name": "Дата рождения",
+      "src": "input",
+      "in_idx": 18
+    },
+    {
+      "et_idx": 17,
+      "et_name": "Идентификационный налоговый номер",
+      "src": "input",
+      "in_idx": 19
+    },
+    {
+      "et_idx": 18,
+      "et_name": "Ссылка на товар",
+      "src": "input",
+      "in_idx": 40
+    },
+    {
+      "et_idx": 19,
+      "et_name": "Наименование товара",
+      "src": "llm"
+    },
+    {
+      "et_idx": 20,
+      "et_name": "Код ТН ВЭД",
+      "src": "llm"
+    },
+    {
+      "et_idx": 21,
+      "et_name": "Количество единиц товара",
+      "src": "input",
+      "in_idx": 30
+    },
+    {
+      "et_idx": 22,
+      "et_name": "Стоимость ед. товарной позиции",
+      "src": "input",
+      "in_idx": 31,
+      "transform": "number"
+    },
+    {
+      "et_idx": 23,
+      "et_name": "Стоимость позиции",
+      "src": "input",
+      "in_idx": 32,
+      "transform": "number"
+    },
+    {
+      "et_idx": 24,
+      "et_name": "Общая стоимость накладной(посылки)",
+      "src": "input",
+      "in_idx": 32,
+      "transform": "number"
+    },
+    {
+      "et_idx": 25,
+      "et_name": "Валюта Объявленной стоимости товара",
+      "src": "input",
+      "in_idx": 33,
+      "transform": "upper"
+    },
+    {
+      "et_idx": 26,
+      "et_name": "Вес брутто (Вес позиции)",
+      "src": "input",
+      "in_idx": 34,
+      "transform": "number"
+    },
+    {
+      "et_idx": 27,
+      "et_name": "Общий Вес места (накладной)",
+      "src": "input",
+      "in_idx": 35,
+      "transform": "number"
+    },
+    {
+      "et_idx": 28,
+      "et_name": "Отправитель по AWB",
+      "src": "input",
+      "in_idx": 38
+    },
+    {
+      "et_idx": 29,
+      "et_name": "№ AWB",
+      "src": "null"
+    },
+    {
+      "et_idx": 30,
+      "et_name": "Дата AWB",
+      "src": "null"
+    },
+    {
+      "et_idx": 31,
+      "et_name": "Страна отправления",
+      "src": "null"
+    },
+    {
+      "et_idx": 32,
+      "et_name": "Торгующая страна",
+      "src": "null"
+    },
+    {
+      "et_idx": 33,
+      "et_name": "Условия поставки",
+      "src": "null"
+    },
+    {
+      "et_idx": 34,
+      "et_name": "Код страны получателя",
+      "src": "null"
+    },
+    {
+      "et_idx": 35,
+      "et_name": "Краткое наименование страны получателя",
+      "src": "null"
+    },
+    {
+      "et_idx": 36,
+      "et_name": "Код документа (паспорта)",
+      "src": "null"
+    },
+    {
+      "et_idx": 37,
+      "et_name": "Номер накладной СДЭК",
+      "src": "input",
+      "in_idx": 2
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "input": {
+      "type": "Духи",
+      "brand": "Chanel",
+      "color_size": "50 ml",
+      "name_ru": "Духи Chanel, 50 ml",
+      "name_en": "Chanel No 5 perfume"
+    },
+    "output": {
+      "name": "Духи Chanel No 5, 50ml",
+      "code": "3303001000"
+    }
+  },
+  {
+    "input": {
+      "type": "Парфюмерная вода",
+      "brand": "Escada",
+      "color_size": "50 ml",
+      "name_ru": "Духи женские Escada, 50 ml",
+      "name_en": "Escada Show Me Love eau de parfum"
+    },
+    "output": {
+      "name": "Парфюмерная вода Escada Show Me Love, 50ml",
+      "code": "3303009000"
+    }
+  },
+  {
+    "input": {
+      "type": "Туалетная вода",
+      "brand": "Versace",
+      "color_size": "5 ml",
+      "name_ru": "Туалетная вода Versace, 5 ml",
+      "name_en": "Versace Pour Homme eau de toilette"
+    },
+    "output": {
+      "name": "Туалетная вода Versace Pour Homme, 5ml",
+      "code": "3303009000"
+    }
+  },
+  {
+    "input": {
+      "type": "Поло",
+      "brand": "J.Lindeberg",
+      "color_size": "Black, S",
+      "name_ru": "Поло синтетика женская J.Lindeberg, Black, S",
+      "name_en": "J.Lindeberg polo shirt women"
+    },
+    "output": {
+      "name": "Поло J.Lindeberg женское Black, S",
+      "code": "6109100000"
+    }
+  },
+  {
+    "input": {
+      "type": "Костюм спортивный",
+      "brand": "Zara",
+      "color_size": "Blue, 9-10",
+      "name_ru": "Костюм спортивный синтетика женский Zara, Blue, 9-10",
+      "name_en": "Zara tracksuit women blue"
+    },
+    "output": {
+      "name": "Костюм спортивный женский Zara, Blue, 9-10",
+      "code": "6112120000"
+    }
+  },
+  {
+    "input": {
+      "type": "Костюм спортивный",
+      "brand": "Adidas",
+      "color_size": "M, purple",
+      "name_ru": "Костюм синтетика мужской Adidas, M, purple",
+      "name_en": "Adidas tracksuit men purple"
+    },
+    "output": {
+      "name": "Костюм спортивный мужской Adidas, M, purple",
+      "code": "6112120000"
+    }
+  },
+  {
+    "input": {
+      "type": "Пиджак",
+      "brand": "Zara",
+      "color_size": "Stone, S",
+      "name_ru": "Пиджак синтетика женский Zara, Stone, S",
+      "name_en": "Zara woven blazer women polyester"
+    },
+    "output": {
+      "name": "Пиджак тканый женский Zara, Stone, S",
+      "code": "6204130000"
+    }
+  },
+  {
+    "input": {
+      "type": "Пиджак",
+      "brand": "Zara",
+      "color_size": "White, S",
+      "name_ru": "Пиджак женский Zara, White, S",
+      "name_en": "Zara womens blazer woven"
+    },
+    "output": {
+      "name": "Пиджак тканый женский Zara, White, S",
+      "code": "6204130000"
+    }
+  },
+  {
+    "input": {
+      "type": "Брюки",
+      "brand": "Zara",
+      "color_size": "Beige, M",
+      "name_ru": "Брюки синтетика женские Zara, Beige, M",
+      "name_en": "Zara womens woven trousers polyester"
+    },
+    "output": {
+      "name": "Брюки тканые синтетика женские Zara, Beige, M",
+      "code": "6204631800"
+    }
+  },
+  {
+    "input": {
+      "type": "Куртка",
+      "brand": "Replay",
+      "color_size": "Black, L",
+      "name_ru": "Куртка синтетика женская Replay, nero, L",
+      "name_en": "Replay womens synthetic jacket"
+    },
+    "output": {
+      "name": "Куртка синтетика женская Replay, nero, L",
+      "code": "6202400009"
+    }
+  }
+]

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TNVED — Analytics</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0B1120;
+    color: #E2E8F0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .layout { max-width: 1400px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: #34D399; }
+  .subtitle { color: #94A3B8; font-size: 12px; margin-bottom: 24px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .card {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .stat-label { font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .stat-value { font-size: 28px; font-weight: 700; color: #E2E8F0; }
+  .stat-sub { font-size: 11px; color: #94A3B8; margin-top: 4px; }
+  .section { margin-top: 32px; }
+  .section h2 { font-size: 15px; margin: 0 0 12px; color: #E2E8F0; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #1E293B; }
+  th { color: #64748B; font-weight: 500; font-size: 11px; text-transform: uppercase; }
+  td { color: #CBD5E1; }
+  td.code { font-family: 'Menlo', monospace; }
+  .row-changed td { background: rgba(251, 191, 36, 0.05); }
+  .btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary { background: #34D399; color: #064E3B; }
+  .btn-primary:hover { background: #10B981; }
+  .btn-primary:disabled { background: #334155; color: #64748B; cursor: not-allowed; }
+  .btn-secondary { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
+  .btn-secondary:hover { background: #334155; }
+  .actions { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .report-output {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 16px;
+    font-family: -apple-system, sans-serif;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: #E2E8F0;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green { background: rgba(52, 211, 153, 0.15); color: #34D399; }
+  .badge-yellow { background: rgba(251, 191, 36, 0.15); color: #FBBF24; }
+  .muted { color: #64748B; }
+  .loading { color: #64748B; padding: 12px; text-align: center; }
+  .error { color: #F87171; padding: 12px; }
+  .pattern-row code { background: #1E293B; padding: 2px 6px; border-radius: 3px; font-family: 'Menlo', monospace; font-size: 11px; }
+  /* RAG section (Б.4) */
+  .agent-tag { display: inline-block; font-family: 'Menlo', monospace; font-size: 11px; color: #94A3B8; padding: 2px 6px; background: #1E293B; border-radius: 3px; margin-right: 3px; margin-bottom: 2px; }
+  .rag-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+  .rag-filters input[type="text"], .rag-filters select { background: #1E293B; border: 1px solid #334155; color: #E2E8F0; padding: 6px 10px; border-radius: 4px; font-size: 12px; }
+  .rag-filters input[type="text"] { min-width: 180px; }
+  .rag-filters label { font-size: 12px; color: #CBD5E1; cursor: pointer; user-select: none; }
+  .rag-row { font-size: 12px; }
+  .rag-row td { vertical-align: top; }
+  .rag-pagination { display: flex; gap: 6px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .rag-pagination .muted-info { color: #64748B; font-size: 12px; margin-right: auto; }
+  .feedback-form textarea { width: 100%; min-height: 80px; background: #1E293B; border: 1px solid #334155; border-radius: 6px; color: #E2E8F0; padding: 10px; font-size: 13px; resize: vertical; margin-bottom: 8px; }
+  .feedback-form input[type=file] { color: #94A3B8; font-size: 12px; }
+  .feedback-item { border-bottom: 1px solid #1E293B; padding: 12px 0; }
+  .feedback-item:last-child { border-bottom: none; }
+  .feedback-note { white-space: pre-wrap; color: #CBD5E1; margin: 4px 0 8px; }
+  .feedback-meta { font-size: 11px; color: #64748B; }
+  .feedback-files a { color: #34D399; font-size: 12px; margin-right: 8px; text-decoration: none; }
+  .feedback-files a:hover { text-decoration: underline; }
+  .btn-del { background: none; border: 1px solid #4B5563; color: #F87171; border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; }
+  .btn-del:hover { background: rgba(248, 113, 113, 0.1); }
+</style>
+</head>
+<body>
+<div class="layout">
+  <h1>TNVED Analytics</h1>
+  <div class="subtitle">Audit trail · LLM pattern analysis · Data exports</div>
+
+  <div id="overview" class="grid grid-stats">
+    <div class="loading">Loading…</div>
+  </div>
+
+  <div class="section">
+    <h2>Actions</h2>
+    <div class="actions">
+      <button id="btn-generate" class="btn btn-primary">⚡ Generate LLM Report</button>
+      <a href="/api/analytics/download-all" class="btn btn-secondary" download>↓ Download all data (ZIP)</a>
+    </div>
+    <div id="report-output"></div>
+  </div>
+
+  <div class="section">
+    <h2>Top correction patterns (≥2 occurrences)</h2>
+    <div id="patterns" class="card">
+      <div class="loading">Loading…</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Recent runs</h2>
+    <div id="runs" class="card" style="overflow-x: auto;">
+      <div class="loading">Loading…</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Past LLM reports</h2>
+    <div id="reports" class="card">
+      <div class="loading">Loading…</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>RAG Knowledge Base</h2>
+
+    <!-- Status / Sync -->
+    <div class="card" id="rag-status">
+      <div class="loading">Loading…</div>
+    </div>
+
+    <!-- Filters -->
+    <div class="rag-filters">
+      <label><input type="checkbox" id="rag-filter-changed"> only was_changed=true</label>
+      <select id="rag-filter-status">
+        <option value="">All statuses</option>
+        <option value="synced">synced (in RAG)</option>
+        <option value="pending">pending</option>
+        <option value="superseded">superseded</option>
+        <option value="failed">failed</option>
+        <option value="skipped">skipped</option>
+      </select>
+      <input type="text" id="rag-filter-prefix" placeholder="TN VED prefix (33, 6202…)">
+      <input type="text" id="rag-filter-search" placeholder="Search by name…">
+      <button class="btn btn-secondary" id="rag-apply-filters" style="padding:6px 14px;font-size:12px;">Apply</button>
+    </div>
+
+    <!-- List -->
+    <div id="rag-corrections-list" class="card" style="overflow-x: auto;">
+      <div class="loading">Loading…</div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="rag-pagination"></div>
+  </div>
+
+  <div class="section">
+    <h2>Exa.ai Usage</h2>
+
+    <!-- Stats -->
+    <div class="card" id="exa-stats">
+      <div class="loading">Loading…</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions" style="margin-top:16px;">
+      <button class="btn btn-secondary" id="exa-clear-expired">Clear expired</button>
+      <button class="btn btn-secondary" id="exa-clear-all" style="color:#F87171;">Clear ALL cache</button>
+      <span id="exa-action-status" class="muted" style="font-size:12px;"></span>
+    </div>
+
+    <!-- Filters -->
+    <div class="rag-filters">
+      <label><input type="checkbox" id="exa-filter-used"> only used (hit_count &gt; 1)</label>
+      <input type="text" id="exa-filter-search" placeholder="Search by query…">
+      <button class="btn btn-secondary" id="exa-apply-filters" style="padding:6px 14px;font-size:12px;">Apply</button>
+    </div>
+
+    <!-- List -->
+    <div id="exa-cache-list" class="card" style="overflow-x: auto;">
+      <div class="loading">Loading…</div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="exa-pagination"></div>
+  </div>
+
+  <div class="section">
+    <h2>Заметки эксперта</h2>
+    <div class="card">
+      <div class="feedback-form">
+        <textarea id="fb-note" placeholder="Введите заметку…"></textarea>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="file" id="fb-files" multiple>
+          <button class="btn btn-primary" id="fb-submit" style="padding:6px 14px;font-size:12px;">Сохранить</button>
+        </div>
+        <div id="fb-status" style="font-size:12px;color:#94A3B8;min-height:18px;"></div>
+      </div>
+    </div>
+    <div id="fb-list" class="card" style="margin-top:12px;">
+      <div class="loading">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function fetchJSON(url, options) {
+  const r = await fetch(url, options || {});
+  if (!r.ok) {
+    const text = await r.text().catch(function() { return ''; });
+    throw new Error('HTTP ' + r.status + ': ' + (text || r.statusText));
+  }
+  return r.json();
+}
+
+function renderOverview(data) {
+  var el = document.getElementById('overview');
+  var generateBtn = document.getElementById('btn-generate');
+  if (!data.openai_available) {
+    generateBtn.disabled = true;
+    generateBtn.title = 'Set OPENAI_API_KEY in .env to enable';
+    generateBtn.textContent = '⚠ OpenAI key not configured';
+  }
+  el.innerHTML =
+    '<div class="card"><div class="stat-label">Runs</div><div class="stat-value">' + data.total_runs + '</div></div>' +
+    '<div class="card"><div class="stat-label">Items</div><div class="stat-value">' + data.total_items + '</div></div>' +
+    '<div class="card"><div class="stat-label">Uploads</div><div class="stat-value">' + data.total_uploads + '</div></div>' +
+    '<div class="card"><div class="stat-label">Corrections</div><div class="stat-value">' + data.total_corrections + '</div><div class="stat-sub">' + data.actually_changed + ' actual changes</div></div>' +
+    '<div class="card"><div class="stat-label">In-app edits</div><div class="stat-value">' + data.in_app_edits + '</div><div class="stat-sub">via web UI</div></div>' +
+    '<div class="card"><div class="stat-label">Prompt versions</div><div class="stat-value">' + data.versions.length + '</div><div class="stat-sub">' + (data.versions.slice(0, 2).map(function(v) { return v.prompt_version; }).join(', ') || '—') + '</div></div>';
+}
+
+function renderPatterns(data) {
+  var el = document.getElementById('patterns');
+  if (!data.patterns.length) {
+    el.innerHTML = '<div class="muted">No patterns yet (need ≥2 occurrences of the same agent → igor code change).</div>';
+    return;
+  }
+  var html = '<table><thead><tr><th>Agent code</th><th>Igor code</th><th>Count</th></tr></thead><tbody>';
+  for (var i = 0; i < data.patterns.length; i++) {
+    var p = data.patterns[i];
+    html += '<tr class="pattern-row"><td class="code">' + (p.agent_code || '—') + '</td><td class="code">' + (p.igor_code || '—') + '</td><td><span class="badge badge-yellow">' + p.count + '</span></td></tr>';
+  }
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderRuns(data) {
+  var el = document.getElementById('runs');
+  if (!data.runs.length) {
+    el.innerHTML = '<div class="muted">No runs yet.</div>';
+    return;
+  }
+  var html = '<table><thead><tr><th>ID</th><th>File</th><th>Rows</th><th>Code base</th><th>Prompt</th><th>Corrections</th><th>Changed</th><th>Created</th></tr></thead><tbody>';
+  for (var i = 0; i < data.runs.length; i++) {
+    var r = data.runs[i];
+    var dt = r.created_at ? new Date(r.created_at).toLocaleString() : '—';
+    var changedClass = r.corrections_changed > 0 ? 'row-changed' : '';
+    var changedCell = r.corrections_changed > 0 ? '<span class="badge badge-yellow">' + r.corrections_changed + '</span>' : '—';
+    html += '<tr class="' + changedClass + '"><td>' + r.id + '</td><td>' + (r.source_filename || '—') + '</td><td>' + r.items_count + '</td><td>' + (r.code_base || '—') + '</td><td class="code">' + (r.prompt_version || '').slice(0, 8) + '</td><td>' + r.corrections_total + '</td><td>' + changedCell + '</td><td class="muted">' + dt + '</td></tr>';
+  }
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function renderReports(data) {
+  var el = document.getElementById('reports');
+  if (!data.reports.length) {
+    el.innerHTML = '<div class="muted">No reports yet. Click "Generate LLM Report" to create one.</div>';
+    return;
+  }
+  var html = '<table><thead><tr><th>ID</th><th>Created</th><th>Corrections</th><th>Model</th><th></th></tr></thead><tbody>';
+  for (var i = 0; i < data.reports.length; i++) {
+    var r = data.reports[i];
+    var dt = r.created_at ? new Date(r.created_at).toLocaleString() : '—';
+    html += '<tr><td>' + r.id + '</td><td class="muted">' + dt + '</td><td>' + r.corrections_analyzed + '</td><td class="code">' + (r.llm_model || '—') + '</td><td><button class="btn btn-secondary" onclick="loadReport(' + r.id + ')" style="padding:4px 12px;font-size:11px;">View</button></td></tr>';
+  }
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function loadReport(id) {
+  var out = document.getElementById('report-output');
+  out.innerHTML = '<div class="loading">Loading report…</div>';
+  fetchJSON('/api/analytics/reports/' + id).then(function(data) {
+    out.innerHTML = '<div class="report-output"><div class="muted" style="margin-bottom:16px;">Report #' + data.id + ' · ' + data.corrections_analyzed + ' corrections · ' + data.llm_model + ' · ' + new Date(data.created_at).toLocaleString() + '</div>' + escapeHtml(data.report_md) + '</div>';
+  }).catch(function(e) {
+    out.innerHTML = '<div class="error">Failed to load: ' + e.message + '</div>';
+  });
+}
+
+document.getElementById('btn-generate').addEventListener('click', function() {
+  var btn = document.getElementById('btn-generate');
+  var out = document.getElementById('report-output');
+  btn.disabled = true;
+  var oldText = btn.textContent;
+  btn.textContent = '⏳ Generating (15–60s)…';
+  out.innerHTML = '<div class="loading">Calling OpenAI gpt-4o, may take up to a minute…</div>';
+  fetchJSON('/api/analytics/generate-report', { method: 'POST' }).then(function(data) {
+    out.innerHTML = '<div class="report-output">' + escapeHtml(data.report_md) + '</div>';
+    fetchJSON('/api/analytics/reports').then(renderReports);
+  }).catch(function(e) {
+    out.innerHTML = '<div class="error">Failed: ' + e.message + '</div>';
+  }).finally(function() {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  });
+});
+
+// ─── Expert feedback ───
+function renderFeedback(items) {
+  var el = document.getElementById('fb-list');
+  if (!items.length) {
+    el.innerHTML = '<div class="muted">Заметок пока нет.</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    var fb = items[i];
+    var dt = fb.created_at ? new Date(fb.created_at).toLocaleString() : '—';
+    var filesHtml = '';
+    if (fb.files && fb.files.length) {
+      filesHtml = '<div class="feedback-files">';
+      for (var j = 0; j < fb.files.length; j++) {
+        var ff = fb.files[j];
+        filesHtml += '<a href="/api/feedback/' + fb.id + '/files/' + ff.id + '" download="' + escapeHtml(ff.filename) + '">📎 ' + escapeHtml(ff.filename) + '</a>';
+      }
+      filesHtml += '</div>';
+    }
+    html += '<div class="feedback-item" id="fb-item-' + fb.id + '">' +
+      '<div class="feedback-meta">' + dt + ' &nbsp;<button class="btn-del" onclick="deleteFeedback(' + fb.id + ')">Удалить</button></div>' +
+      '<div class="feedback-note">' + escapeHtml(fb.note) + '</div>' +
+      filesHtml +
+      '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function loadFeedback() {
+  fetchJSON('/api/feedback').then(renderFeedback).catch(function(e) {
+    document.getElementById('fb-list').innerHTML = '<div class="error">' + e.message + '</div>';
+  });
+}
+
+function deleteFeedback(id) {
+  if (!confirm('Удалить заметку #' + id + '?')) return;
+  fetch('/api/feedback/' + id, { method: 'DELETE' }).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    loadFeedback();
+  }).catch(function(e) {
+    alert('Ошибка: ' + e.message);
+  });
+}
+
+document.getElementById('fb-submit').addEventListener('click', function() {
+  var note = document.getElementById('fb-note').value.trim();
+  if (!note) { document.getElementById('fb-status').textContent = 'Введите текст заметки.'; return; }
+  var btn = document.getElementById('fb-submit');
+  btn.disabled = true;
+  var status = document.getElementById('fb-status');
+  status.textContent = 'Сохраняю…';
+  var fd = new FormData();
+  fd.append('note', note);
+  var filesInput = document.getElementById('fb-files');
+  for (var i = 0; i < filesInput.files.length; i++) {
+    fd.append('files', filesInput.files[i]);
+  }
+  fetch('/api/feedback', { method: 'POST', body: fd }).then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { throw new Error(t); });
+    return r.json();
+  }).then(function() {
+    document.getElementById('fb-note').value = '';
+    filesInput.value = '';
+    status.textContent = 'Сохранено.';
+    loadFeedback();
+  }).catch(function(e) {
+    status.textContent = 'Ошибка: ' + e.message;
+  }).finally(function() {
+    btn.disabled = false;
+  });
+});
+
+loadFeedback();
+
+// ─── RAG Knowledge Base (Б.4) ──────────────────────────────────────
+
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+var ragCurrentPage = 0;
+var RAG_PAGE_SIZE = 20;
+
+function loadRagStatus() {
+  fetchJSON('/api/rag/status').then(function(data) {
+    var el = document.getElementById('rag-status');
+    var syncDisabled = data.pending === 0 ? 'disabled' : '';
+    var btnLabel = data.pending === 0 ? '✓ All embeddings synced' : '↻ Sync ' + data.pending + ' pending';
+    el.innerHTML =
+      '<div class="grid grid-stats" style="margin-bottom: 12px;">' +
+        '<div><div class="stat-label">Total</div><div class="stat-value">' + data.total + '</div></div>' +
+        '<div><div class="stat-label">In RAG (synced)</div><div class="stat-value" style="color:#34D399">' + data.synced + '</div></div>' +
+        '<div><div class="stat-label">Pending</div><div class="stat-value" style="color:#FBBF24">' + data.pending + '</div></div>' +
+        '<div><div class="stat-label">Superseded</div><div class="stat-value muted">' + data.superseded + '</div></div>' +
+        '<div><div class="stat-label">Failed</div><div class="stat-value" style="color:#F87171">' + (data.failed || 0) + '</div></div>' +
+      '</div>' +
+      '<button class="btn btn-primary" id="rag-sync-btn" ' + syncDisabled + '>' + btnLabel + '</button>' +
+      '<span id="rag-sync-status" style="margin-left:12px;color:#94A3B8;font-size:12px;"></span>';
+    var btn = document.getElementById('rag-sync-btn');
+    if (btn) btn.addEventListener('click', syncRag);
+  }).catch(function(e) {
+    document.getElementById('rag-status').innerHTML = '<div class="error">' + e.message + '</div>';
+  });
+}
+
+function syncRag() {
+  var btn = document.getElementById('rag-sync-btn');
+  var status = document.getElementById('rag-sync-status');
+  btn.disabled = true;
+  btn.textContent = 'Syncing…';
+  status.textContent = '';
+  fetch('/api/rag/sync', { method: 'POST' }).then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { throw new Error('HTTP ' + r.status + ': ' + t); });
+    return r.json();
+  }).then(function(result) {
+    status.textContent = 'Done: ' + result.succeeded + ' synced, ' + result.failed + ' failed, ' + result.skipped + ' skipped';
+    loadRagStatus();
+    loadRagCorrections();
+  }).catch(function(e) {
+    status.textContent = 'Error: ' + e.message;
+    btn.disabled = false;
+  });
+}
+
+function loadRagCorrections() {
+  var params = new URLSearchParams();
+  params.append('limit', String(RAG_PAGE_SIZE));
+  params.append('offset', String(ragCurrentPage * RAG_PAGE_SIZE));
+  if (document.getElementById('rag-filter-changed').checked) {
+    params.append('was_changed_only', 'true');
+  }
+  var statusFilter = document.getElementById('rag-filter-status').value;
+  if (statusFilter) params.append('embedding_status', statusFilter);
+  var prefix = document.getElementById('rag-filter-prefix').value.trim();
+  if (prefix) params.append('tnved_prefix', prefix);
+  var search = document.getElementById('rag-filter-search').value.trim();
+  if (search) params.append('search', search);
+
+  fetchJSON('/api/analytics/corrections?' + params.toString())
+    .then(renderRagCorrections)
+    .catch(function(e) {
+      document.getElementById('rag-corrections-list').innerHTML = '<div class="error">' + e.message + '</div>';
+      document.getElementById('rag-pagination').innerHTML = '';
+    });
+}
+
+function renderRagCorrections(data) {
+  var el = document.getElementById('rag-corrections-list');
+  if (!data.items.length) {
+    el.innerHTML = '<div class="muted">No corrections match filters.</div>';
+    document.getElementById('rag-pagination').innerHTML =
+      '<div class="muted" style="margin-top:8px;font-size:12px;">total ' + data.total + ', filtered 0</div>';
+    return;
+  }
+
+  var rows = data.items.map(function(r) {
+    var agentBadges = '';
+    if (r.cls_code) agentBadges += '<span class="agent-tag">GPT: ' + escapeHtml(r.cls_code) + '</span>';
+    if (r.ver_code) agentBadges += '<span class="agent-tag">Grok: ' + escapeHtml(r.ver_code) + '</span>';
+    if (r.dec_code) agentBadges += '<span class="agent-tag">Sonnet: ' + escapeHtml(r.dec_code) + '</span>';
+    if (!agentBadges) agentBadges = '<span class="muted">—</span>';
+
+    var ragLabel = r.embedding_status === 'synced' ? '<span class="badge badge-green">in RAG</span>'
+      : r.embedding_status === 'pending' ? '<span class="badge badge-yellow">pending</span>'
+      : r.embedding_status === 'superseded' ? '<span class="muted">superseded</span>'
+      : r.embedding_status === 'failed' ? '<span class="badge" style="background:rgba(248,113,113,0.15);color:#F87171">failed</span>'
+      : '<span class="muted">' + escapeHtml(r.embedding_status || '?') + '</span>';
+
+    var colorMark = r.agent_color === 'green' ? '<span style="color:#34D399">●</span>'
+      : r.agent_color === 'yellow' ? '<span style="color:#FBBF24">●</span>'
+      : '<span class="muted">●</span>';
+
+    var dateStr = '';
+    if (r.corrected_at) {
+      var dt = new Date(r.corrected_at);
+      dateStr = dt.toISOString().slice(0, 10) + '<br><span class="muted" style="font-size:10px;">' + dt.toISOString().slice(11, 16) + '</span>';
+    }
+
+    var changeStr;
+    if (r.was_changed) {
+      changeStr = '<span class="muted">' + escapeHtml(r.code_agent || '—') + '</span> → <span class="code" style="color:#34D399">' + escapeHtml(r.igor_code || '') + '</span>';
+    } else {
+      changeStr = '<span class="muted">= ' + escapeHtml(r.igor_code || '—') + ' (no change)</span>';
+    }
+
+    var nameStr = escapeHtml((r.item_name || '').slice(0, 60));
+    if (r.item_url) {
+      nameStr = '<a href="' + escapeHtml(r.item_url) + '" target="_blank" rel="noopener" style="color:#CBD5E1;">' + nameStr + '</a>';
+    }
+
+    return '<tr class="rag-row">' +
+      '<td>' + dateStr + '</td>' +
+      '<td>' + nameStr + '</td>' +
+      '<td class="code">' + changeStr + '</td>' +
+      '<td>' + agentBadges + '</td>' +
+      '<td>' + colorMark + '</td>' +
+      '<td>' + ragLabel + '</td>' +
+      '<td class="muted">#' + r.run_id + '</td>' +
+      '</tr>';
+  }).join('');
+
+  el.innerHTML =
+    '<table><thead><tr>' +
+      '<th>Date</th><th>Item</th><th>Code change</th><th>Agents</th><th>Color</th><th>RAG</th><th>Run</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+
+  var totalPages = Math.max(1, Math.ceil(data.filtered_total / RAG_PAGE_SIZE));
+  var shownStart = ragCurrentPage * RAG_PAGE_SIZE + 1;
+  var shownEnd = Math.min((ragCurrentPage + 1) * RAG_PAGE_SIZE, data.filtered_total);
+  var info = 'Showing ' + shownStart + '–' + shownEnd + ' of ' + data.filtered_total;
+  if (data.total !== data.filtered_total) {
+    info += ' <span class="muted">(unfiltered: ' + data.total + ')</span>';
+  }
+
+  document.getElementById('rag-pagination').innerHTML =
+    '<div class="rag-pagination">' +
+      '<div class="muted-info">' + info + '</div>' +
+      '<button class="btn btn-secondary" id="rag-prev" style="padding:6px 12px;font-size:12px;" ' + (ragCurrentPage === 0 ? 'disabled' : '') + '>← Prev</button>' +
+      '<span class="muted" style="font-size:12px;">Page ' + (ragCurrentPage + 1) + ' / ' + totalPages + '</span>' +
+      '<button class="btn btn-secondary" id="rag-next" style="padding:6px 12px;font-size:12px;" ' + (ragCurrentPage >= totalPages - 1 ? 'disabled' : '') + '>Next →</button>' +
+    '</div>';
+
+  var prevBtn = document.getElementById('rag-prev');
+  var nextBtn = document.getElementById('rag-next');
+  if (prevBtn) prevBtn.addEventListener('click', function() { ragCurrentPage--; loadRagCorrections(); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { ragCurrentPage++; loadRagCorrections(); });
+}
+
+document.getElementById('rag-apply-filters').addEventListener('click', function() {
+  ragCurrentPage = 0;
+  loadRagCorrections();
+});
+['rag-filter-prefix', 'rag-filter-search'].forEach(function(id) {
+  document.getElementById(id).addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      ragCurrentPage = 0;
+      loadRagCorrections();
+    }
+  });
+});
+document.getElementById('rag-filter-changed').addEventListener('change', function() {
+  ragCurrentPage = 0;
+  loadRagCorrections();
+});
+document.getElementById('rag-filter-status').addEventListener('change', function() {
+  ragCurrentPage = 0;
+  loadRagCorrections();
+});
+
+// Initial load
+fetchJSON('/api/analytics/overview').then(renderOverview).catch(function(e) {
+  document.getElementById('overview').innerHTML = '<div class="error">' + e.message + '</div>';
+});
+fetchJSON('/api/analytics/patterns').then(renderPatterns).catch(function(e) {
+  document.getElementById('patterns').innerHTML = '<div class="error">' + e.message + '</div>';
+});
+fetchJSON('/api/analytics/runs').then(renderRuns).catch(function(e) {
+  document.getElementById('runs').innerHTML = '<div class="error">' + e.message + '</div>';
+});
+fetchJSON('/api/analytics/reports').then(renderReports).catch(function(e) {
+  document.getElementById('reports').innerHTML = '<div class="error">' + e.message + '</div>';
+});
+loadRagStatus();
+loadRagCorrections();
+
+// ─── Exa.ai Usage (А.3) ──────────────────────────────────────
+
+var exaCurrentPage = 0;
+var EXA_PAGE_SIZE = 20;
+
+function loadExaStats() {
+  fetchJSON('/api/exa/stats').then(function(data) {
+    var el = document.getElementById('exa-stats');
+    el.innerHTML =
+      '<div class="grid grid-stats">' +
+        '<div><div class="stat-label">API calls (lifetime)</div><div class="stat-value">' + data.total_calls + '</div></div>' +
+        '<div><div class="stat-label">Cache hits</div><div class="stat-value" style="color:#34D399">' + data.total_hits + '</div></div>' +
+        '<div><div class="stat-label">Hit rate</div><div class="stat-value">' + data.hit_rate + '%</div></div>' +
+        '<div><div class="stat-label">Today / 7d (API)</div><div class="stat-value">' + data.calls_today + ' / ' + data.calls_7d + '</div></div>' +
+        '<div><div class="stat-label">Entries (active / expired)</div><div class="stat-value">' + data.entries_active + ' / <span class="muted">' + data.entries_expired + '</span></div></div>' +
+        '<div><div class="stat-label">Est. cost (lifetime)</div><div class="stat-value">$' + data.est_cost_usd + '</div><div class="stat-sub">$0.012 / API call</div></div>' +
+      '</div>';
+  }).catch(function(e) {
+    document.getElementById('exa-stats').innerHTML = '<div class="error">' + e.message + '</div>';
+  });
+}
+
+function loadExaCache() {
+  var params = new URLSearchParams();
+  params.append('limit', String(EXA_PAGE_SIZE));
+  params.append('offset', String(exaCurrentPage * EXA_PAGE_SIZE));
+  if (document.getElementById('exa-filter-used').checked) {
+    params.append('used_only', 'true');
+  }
+  var search = document.getElementById('exa-filter-search').value.trim();
+  if (search) params.append('search', search);
+
+  fetchJSON('/api/exa/cache?' + params.toString())
+    .then(renderExaCache)
+    .catch(function(e) {
+      document.getElementById('exa-cache-list').innerHTML = '<div class="error">' + e.message + '</div>';
+      document.getElementById('exa-pagination').innerHTML = '';
+    });
+}
+
+function renderExaCache(data) {
+  var el = document.getElementById('exa-cache-list');
+  if (!data.items.length) {
+    el.innerHTML = '<div class="muted">No cache entries match filters.</div>';
+    document.getElementById('exa-pagination').innerHTML =
+      '<div class="muted" style="margin-top:8px;font-size:12px;">total ' + data.total + ', filtered 0</div>';
+    return;
+  }
+
+  var rows = data.items.map(function(r) {
+    var createdStr = '';
+    if (r.created_at) {
+      var dt = new Date(r.created_at);
+      createdStr = dt.toISOString().slice(0, 10) + '<br><span class="muted" style="font-size:10px;">' + dt.toISOString().slice(11, 16) + '</span>';
+    }
+    var expiresStr = '<span class="muted">—</span>';
+    if (r.expires_at) {
+      var dt2 = new Date(r.expires_at);
+      var dateOnly = dt2.toISOString().slice(0, 10);
+      expiresStr = r.expired
+        ? '<span style="color:#F87171">' + dateOnly + ' (expired)</span>'
+        : dateOnly;
+    }
+    var fields = (r.fields_filled || []).map(function(f) {
+      return '<span class="agent-tag">' + escapeHtml(f) + '</span>';
+    }).join('') || '<span class="muted">—</span>';
+
+    var hitBadge = r.hit_count > 1
+      ? '<span class="badge badge-green">' + r.hit_count + '×</span>'
+      : '<span class="muted">' + r.hit_count + '×</span>';
+
+    return '<tr class="rag-row">' +
+      '<td>' + createdStr + '</td>' +
+      '<td>' + escapeHtml((r.query_text || '').slice(0, 80)) + '</td>' +
+      '<td>' + fields + '</td>' +
+      '<td style="text-align:center;">' + hitBadge + '</td>' +
+      '<td>' + expiresStr + '</td>' +
+      '</tr>';
+  }).join('');
+
+  el.innerHTML =
+    '<table><thead><tr>' +
+      '<th>Added</th><th>Query</th><th>Fields filled</th><th>Hits</th><th>Expires</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>';
+
+  var totalPages = Math.max(1, Math.ceil(data.filtered_total / EXA_PAGE_SIZE));
+  var shownStart = exaCurrentPage * EXA_PAGE_SIZE + 1;
+  var shownEnd = Math.min((exaCurrentPage + 1) * EXA_PAGE_SIZE, data.filtered_total);
+  var info = 'Showing ' + shownStart + '–' + shownEnd + ' of ' + data.filtered_total;
+  if (data.total !== data.filtered_total) {
+    info += ' <span class="muted">(unfiltered: ' + data.total + ')</span>';
+  }
+
+  document.getElementById('exa-pagination').innerHTML =
+    '<div class="rag-pagination">' +
+      '<div class="muted-info">' + info + '</div>' +
+      '<button class="btn btn-secondary" id="exa-prev" style="padding:6px 12px;font-size:12px;" ' + (exaCurrentPage === 0 ? 'disabled' : '') + '>← Prev</button>' +
+      '<span class="muted" style="font-size:12px;">Page ' + (exaCurrentPage + 1) + ' / ' + totalPages + '</span>' +
+      '<button class="btn btn-secondary" id="exa-next" style="padding:6px 12px;font-size:12px;" ' + (exaCurrentPage >= totalPages - 1 ? 'disabled' : '') + '>Next →</button>' +
+    '</div>';
+
+  var prevBtn = document.getElementById('exa-prev');
+  var nextBtn = document.getElementById('exa-next');
+  if (prevBtn) prevBtn.addEventListener('click', function() { exaCurrentPage--; loadExaCache(); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { exaCurrentPage++; loadExaCache(); });
+}
+
+function exaClearExpired() {
+  var btn = document.getElementById('exa-clear-expired');
+  var status = document.getElementById('exa-action-status');
+  btn.disabled = true;
+  status.textContent = 'Clearing expired…';
+  fetch('/api/exa/clear-expired', { method: 'POST' }).then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { throw new Error('HTTP ' + r.status + ': ' + t); });
+    return r.json();
+  }).then(function(result) {
+    status.textContent = 'Deleted ' + result.deleted + ' expired entries';
+    btn.disabled = false;
+    exaCurrentPage = 0;
+    loadExaStats();
+    loadExaCache();
+  }).catch(function(e) {
+    status.textContent = 'Error: ' + e.message;
+    btn.disabled = false;
+  });
+}
+
+function exaClearAll() {
+  if (!confirm('Delete ALL Exa cache entries? This cannot be undone — next runs will pay to re-fetch.')) {
+    return;
+  }
+  var btn = document.getElementById('exa-clear-all');
+  var status = document.getElementById('exa-action-status');
+  btn.disabled = true;
+  status.textContent = 'Clearing all cache…';
+  fetch('/api/exa/clear-all', { method: 'POST' }).then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { throw new Error('HTTP ' + r.status + ': ' + t); });
+    return r.json();
+  }).then(function(result) {
+    status.textContent = 'Deleted ' + result.deleted + ' entries (all)';
+    btn.disabled = false;
+    exaCurrentPage = 0;
+    loadExaStats();
+    loadExaCache();
+  }).catch(function(e) {
+    status.textContent = 'Error: ' + e.message;
+    btn.disabled = false;
+  });
+}
+
+document.getElementById('exa-apply-filters').addEventListener('click', function() {
+  exaCurrentPage = 0;
+  loadExaCache();
+});
+document.getElementById('exa-filter-search').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    exaCurrentPage = 0;
+    loadExaCache();
+  }
+});
+document.getElementById('exa-filter-used').addEventListener('change', function() {
+  exaCurrentPage = 0;
+  loadExaCache();
+});
+document.getElementById('exa-clear-expired').addEventListener('click', exaClearExpired);
+document.getElementById('exa-clear-all').addEventListener('click', exaClearAll);
+
+loadExaStats();
+loadExaCache();
+</script>
+</body>
+</html>

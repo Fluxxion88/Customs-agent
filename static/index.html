@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezonyr HS Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .corrections-dropzone {
+            border: 1px dashed var(--border, #2A3441);
+            border-radius: 6px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 12px;
+            color: var(--muted, #94A3B8);
+            margin-top: 8px;
+        }
+        .corrections-dropzone:hover { border-color: var(--accent, #34D399); color: var(--text, #E2E8F0); }
+        .corrections-dropzone.drag-over { border-color: var(--accent, #34D399); background: rgba(52, 211, 153, 0.05); }
+        .corrections-dropzone.uploading { opacity: 0.6; pointer-events: none; }
+        .corrections-result { margin-top: 10px; font-size: 12px; line-height: 1.5; }
+        .corrections-result.hidden { display: none; }
+        .corrections-result.success { color: var(--text, #E2E8F0); }
+        .corrections-result.error { color: #F87171; }
+        .corrections-result .stat-line { display: flex; justify-content: space-between; padding: 2px 0; }
+        .corrections-result .stat-line .label { color: var(--muted, #94A3B8); }
+        .corrections-result .stat-line .value { font-weight: 600; }
+        .corrections-result .changed-value { color: #FBBF24; }
+        .corrections-result .unmatched-value { color: #F87171; }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- ── Sidebar (left) ──────────────────── -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-name">Dynamic Resonance</div>
+                <div class="logo-sub">Rezonyr HS Classifier</div>
+            </div>
+
+            <div class="files-header">
+                <span class="files-title" data-i18n="files-title">Files</span>
+                <button class="btn-add-file" id="btn-add-file" title="Upload file">+</button>
+            </div>
+
+            <div class="file-list" id="file-list">
+                <div class="file-list-empty" id="file-list-empty" data-i18n="no-files">No files yet</div>
+            </div>
+        </aside>
+
+        <!-- ── Main panel (center) ─────────────── -->
+        <main class="main-panel">
+            <div class="top-bar">
+                <div class="country-tabs" id="country-tabs">
+                    <!-- Rendered dynamically by app.js -->
+                </div>
+                <div class="lang-switcher">
+                    <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+                    <span class="lang-sep">|</span>
+                    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+                </div>
+            </div>
+
+            <!-- Progress bar (hidden until processing) -->
+            <div class="progress-area hidden" id="progress-area">
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <span class="progress-pct" id="progress-pct">0%</span>
+                <button class="btn-stop hidden" id="btn-stop" data-i18n="btn-stop">Stop</button>
+            </div>
+
+            <!-- Phase status (spinner + phase text + timer) -->
+            <div class="phase-status hidden" id="phase-status">
+                <div class="spinner" id="spinner"></div>
+                <span class="phase-label" id="phase-label"></span>
+                <span class="elapsed-timer" id="elapsed-timer">00:00</span>
+            </div>
+
+            <!-- Console -->
+            <div class="console" id="console">
+                <div class="console-empty" id="console-empty">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <h3 data-i18n="empty-title">How to start</h3>
+                        <div class="empty-steps">
+                            <div class="empty-step">
+                                <span class="step-num">1</span>
+                                <span data-i18n="empty-step1">Select a country code system above</span>
+                            </div>
+                            <div class="empty-step">
+                                <span class="step-num">2</span>
+                                <span data-i18n="empty-step2" data-i18n-html>Click <strong>+</strong> to upload your .xlsx file</span>
+                            </div>
+                            <div class="empty-step">
+                                <span class="step-num">3</span>
+                                <span data-i18n="empty-step3">AI will classify each product and assign HS codes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ── Dashboard (right) ───────────────── -->
+        <aside class="dashboard">
+            <!-- Total section -->
+            <div class="dash-section" id="dash-total">
+                <div class="dash-section-title" data-i18n="dash-total">Total</div>
+                <div class="dash-card">
+                    <div class="dash-big-row">
+                        <div>
+                            <div class="dash-big-label" data-i18n="dash-rows">Rows</div>
+                            <div class="dash-big-value" id="dash-total-rows">0</div>
+                        </div>
+                        <div>
+                            <div class="dash-big-pct" id="dash-total-pct">0%</div>
+                        </div>
+                    </div>
+                    <div class="stacked-bar" id="total-stacked-bar">
+                        <div class="bar-confirmed" style="width:0%"></div>
+                        <div class="bar-review" style="width:0%"></div>
+                    </div>
+                    <div class="dash-legend">
+                        <span><span class="legend-dot green"></span> <span data-i18n="dash-verified">Verified</span> <span id="dash-total-verified">0</span></span>
+                        <span><span class="legend-dot yellow"></span> <span data-i18n="dash-flagged">Review</span> <span id="dash-total-flagged">0</span></span>
+                    </div>
+                    <div class="time-boxes">
+                        <div class="time-box">
+                            <div class="time-box-label" data-i18n="dash-ai-time">AI Time</div>
+                            <div class="time-box-value" id="dash-total-ai-time">0s</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="time-box-label" data-i18n="dash-human-time">Manual</div>
+                            <div class="time-box-value" id="dash-total-human-time">0h</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="dash-sep">
+
+            <!-- Current file section -->
+            <div class="dash-section" id="dash-current">
+                <div class="dash-section-title" data-i18n="dash-current">Current File</div>
+                <div class="dash-card">
+                    <div class="dash-big-row">
+                        <div>
+                            <div class="dash-big-label" data-i18n="dash-rows">Rows</div>
+                            <div class="dash-big-value" id="dash-current-rows">0</div>
+                        </div>
+                        <div>
+                            <div class="dash-big-pct" id="dash-current-pct">0%</div>
+                        </div>
+                    </div>
+                    <div class="stacked-bar" id="current-stacked-bar">
+                        <div class="bar-confirmed" style="width:0%"></div>
+                        <div class="bar-review" style="width:0%"></div>
+                    </div>
+                    <div class="dash-legend">
+                        <span><span class="legend-dot green"></span> <span data-i18n="dash-verified">Verified</span> <span id="dash-current-verified">0</span></span>
+                        <span><span class="legend-dot yellow"></span> <span data-i18n="dash-flagged">Review</span> <span id="dash-current-flagged">0</span></span>
+                    </div>
+                    <div class="time-boxes">
+                        <div class="time-box">
+                            <div class="time-box-label" data-i18n="dash-ai-time">AI Time</div>
+                            <div class="time-box-value" id="dash-current-ai-time">0s</div>
+                        </div>
+                        <div class="time-box">
+                            <div class="time-box-label" data-i18n="dash-human-time">Manual</div>
+                            <div class="time-box-value" id="dash-current-human-time">0h</div>
+                        </div>
+                    </div>
+                    <button class="btn-download" id="btn-download" disabled data-i18n="btn-download">Download</button>
+                </div>
+            </div>
+
+            <hr class="dash-sep" />
+            <section id="dash-corrections" class="dash-section">
+                <div class="dash-section-title">CORRECTIONS UPLOAD</div>
+                <div id="corrections-dropzone" class="corrections-dropzone">
+                    <input type="file" id="corrections-file-input" accept=".xlsx,.xlsm" hidden />
+                    <div class="corrections-dz-text">Drop corrected .xlsx here<br/>or click to upload</div>
+                </div>
+                <div id="corrections-result" class="corrections-result hidden"></div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- ── Upload modal ────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3 data-i18n="modal-title">Upload File</h3>
+
+            <div class="dropzone" id="dropzone">
+                <div class="dropzone-icon">📁</div>
+                <p data-i18n="dropzone-text">Drag file here</p>
+                <p class="dropzone-hint" data-i18n="dropzone-or">or</p>
+                <label class="dropzone-btn">
+                    <span data-i18n="dropzone-btn">Choose file</span>
+                    <input type="file" id="file-input" accept=".xlsx" hidden>
+                </label>
+            </div>
+
+            <div class="upload-form" id="upload-form">
+                <div class="upload-file-row">
+                    <span class="upload-file-icon">📄</span>
+                    <span class="upload-file-name" id="upload-file-name"></span>
+                    <span class="upload-file-rows" id="upload-file-rows"></span>
+                </div>
+                <label class="input-label" for="custom-filename" data-i18n="output-filename-label">Output file name (optional):</label>
+                <input type="text" class="input-field input-field-bright" id="custom-filename" autocomplete="off" data-i18n-placeholder="custom-filename-placeholder" placeholder="Enter output file name">
+                <div class="modal-actions">
+                    <button class="btn-modal btn-modal-ghost" id="btn-modal-cancel" data-i18n="btn-cancel-modal">Cancel</button>
+                    <button class="btn-modal btn-modal-primary" id="btn-modal-start" data-i18n="btn-start">Start</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/i18n.js"></script>
+    <script src="/static/app.js"></script>
+    <script>
+        // Hide header elements when embedded in portal
+        if (new URLSearchParams(window.location.search).get('embedded') === 'true') {
+            document.querySelector('.top-bar')?.style.setProperty('display', 'none');
+            const logo = document.querySelector('.logo');
+            if (logo) logo.style.display = 'none';
+            document.body.classList.add('embedded');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+✅ API keys: OPENAI ✓  XAI ✓  ANTHROPIC ✓
+
+Loading files...
+  run_1: 678 rows  |  Igor: 678 rows
+
+✅ Target rows found: 32
+  БАДы: 9
+  Гели для ногтей: 2
+  Костюмы синтет жен: 3
+  Парфюм-духи: 3
+  Поло: 8
+  Спорткостюм хлопок: 3
+  Сумки текстиль: 4
+
+Building mini-input Excel (32 rows)...
+  Saved mini-input: /var/folders/y_/6_b33mp90lv5fsskdwnfn92h0000gn/T/mini_input_r5j3h19h.xlsx
+
+============================================================
+🚀 Starting pipeline on 32 rows (mode=fill, code_base=eu)...
+============================================================
+
+🇪🇺 Code base: EU Combined Nomenclature (TARIC)
+📦 Filling codes: 32 items (from 32 rows)
+
+🔍 Phase 1: Fetching product pages (Playwright)...
+Phase 1: Fetching 32 product URLs (Playwright)...
+  [browser] Launched PID=None
+  Fetching 1/32: https://api-comms.iherb.com/gateway/comms/ct?pl=szaZdnWGQQESfTSulhev8zGTKFBnLZVe...
+  Fetching 2/32: https://api-comms.iherb.com/gateway/comms/ct?pl=6sqEf00YmmkhyKXVnHt-uZK7V2ae4Zzp...
+  Fetching 3/32: https://api-comms.iherb.com/gateway/comms/ct?pl=5mpEAQab0QKp334k0xIxzh4fuYQbDSx4...
+  Fetching 4/32: https://api-comms.iherb.com/gateway/comms/ct?pl=TpfRUXmo8nlUO1WDsK4m7n8sXuOCQzB7...
+  Fetching 5/32: https://www.hansensupplements.com/products/luteolin?variant=48876214747484...
+  [DEBUG] Row 0: http_status=200, redirected_to=https://www.iherb.com/pr/yumearth-organic-vitamin-c-pops-assorted-40-individually-wrapped-pops-8-7-o, title=YumEarth, Organic Vitamin C Pops, Assorted, 40 Individually 
+  [DEBUG] Row 0: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 10572}, has_product=True
+  [DEBUG] Row 1: http_status=200, redirected_to=https://www.iherb.com/pr/carlson-kid-s-super-daily-d3-k2-0-34-fl-oz-10-16-ml/78649?utm_source=messag, title=Carlson, Kid's Super Daily® D3 + K2, 0.34 fl oz (10.16 ml)
+  [DEBUG] Row 1: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 12960}, has_product=True
+  [DEBUG] Row 4: http_status=200, redirected_to=https://www.hansensupplements.com/products/luteolin?variant=48876214747484, title=Luteolin 98%+ powder • Pure, Tested, Scandinavian – Hansen S
+  [DEBUG] Row 4: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': True, 'bodyLen': 4193}, has_product=True
+  [DEBUG] Row 2: http_status=200, redirected_to=https://www.iherb.com/pr/zhou-nutrition-dim-active-with-activated-broccoli-extract-60-veggie-capsule, title=Zhou Nutrition, DIM Active™ With Activated Broccoli Extract,
+  [DEBUG] Row 2: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 10536}, has_product=True
+  [DEBUG] Row 3: http_status=200, redirected_to=https://www.iherb.com/pr/california-gold-nutrition-baby-vitamin-d3-drops-10-mcg-400-iu-0-34-fl-oz-10, title=California Gold Nutrition, Baby Vitamin D3 Drops, 10 mcg (40
+  [DEBUG] Row 3: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 12289}, has_product=True
+  Done 1/32: status=ok
+  Done 2/32: status=ok
+  Done 3/32: status=ok
+  Done 4/32: status=ok
+  Done 5/32: status=ok
+  Fetching 6/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/300310...
+  Fetching 7/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/301390...
+  Fetching 8/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/302100...
+  Fetching 9/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/302800...
+  Fetching 10/32: https://www.chanel.com/pl/zapachy/p/122300/sycomore-les-exclusifs-de-chanel-woda...
+  Done 6/32: status=ok
+  Done 7/32: status=ok
+  Done 8/32: status=ok
+  Done 9/32: status=ok
+  Done 10/32: status=not_found
+  Fetching 11/32: https://www.ebay.com/itm/276668367079?_skw=Soleil+de+Jade+Louis+Feraud&itmmeta=0...
+  Fetching 12/32: https://www.notino.pl/escada/show-me-love-woda-perfumowana-dla-kobiet-6817087/p-...
+  Fetching 13/32: https://www.amazon.de/-/en/dp/B0BVRNRD9D...
+  Fetching 14/32: https://www.amazon.de/-/en/dp/B0BLHDHY7P...
+  Fetching 15/32: https://anekke.es/products/bandolera-azul-marino-essentials?_pos=1&_psq=Navy-blu...
+  Done 11/32: status=not_found
+  Done 12/32: status=ok
+  Done 13/32: status=blocked
+  Done 14/32: status=blocked
+  Done 15/32: status=ok
+  Fetching 16/32: https://www.zara.com/pl/en/braided-tote-bag-p16114710.html?v1=495669956...
+  Fetching 17/32: https://www.zara.com/pl/pl/duza-kosmetyczka-papierowa-p14712700.html?v1=50236861...
+  Fetching 18/32: https://www2.hm.com/pl_pl/productpage.1326893001.html...
+  Fetching 19/32: https://share.google/7qxmLiyZso6u3Z2mv...
+  Fetching 20/32: https://www.zara.com/pl/en/rib-knit-top-with-contrast-piping-p02893021.html?v1=5...
+  Done 16/32: status=not_found
+  Done 17/32: status=not_found
+  Done 18/32: status=not_found
+  Done 19/32: status=ok
+  Done 20/32: status=not_found
+  Fetching 21/32: https://www.zara.com/pl/en/sleeveless-top-p03641871.html?v1=503421019&utm_campai...
+  Fetching 22/32: https://www.zara.com/pl/en/zw-collection-embroidered-sleeveless-top-p05107045.ht...
+  Fetching 23/32: https://www.zara.com/pl/en/bandeau-sweetheart-neckline-top-p03641303.html?v1=496...
+  Fetching 24/32: https://www.zara.com/pl/en/zw-collection-contrast-lace-top-p06895040.html?v1=495...
+  Fetching 25/32: https://www.zara.com/pl/en/chunky-knit-top-p02893040.html?v1=506833346&utm_campa...
+  Done 21/32: status=not_found
+  Done 22/32: status=not_found
+  Done 23/32: status=not_found
+  Done 24/32: status=not_found
+  Done 25/32: status=not_found
+  Fetching 26/32: https://highdiveapparel.com/products/heavy-faded-eucalyptus-tee?variant=53481735...
+  Fetching 27/32: https://www.zara.com/pl/pl/spodnie-carpenter-z-dzianiny-dresowej-p04729720.html?...
+  Fetching 28/32: https://www2.hm.com/pl_pl/productpage.1297208002.html?imwidth=264...
+  Fetching 29/32: https://www.zalando.pl/adidas-sportswear-sweter-ice-purple-multicolor-adq21j022-...
+  Fetching 30/32: https://www.zara.com/pl/pl/marynarka-z-wysokim-ko%C5%82nierzem-z-kolekcji-zw-p03...
+  Done 26/32: status=ok
+  Done 27/32: status=not_found
+  Done 28/32: status=not_found
+  Done 29/32: status=not_found
+  Done 30/32: status=not_found
+  Fetching 31/32: https://www.zara.com/pl/en/oversize-double-breasted-blazer-p02753122.html?v1=503...
+  Fetching 32/32: https://www.zara.com/pl/pl/marynarka-z-paskiem-i-z%C5%82ota-klamra-p02628597.htm...
+  Done 31/32: status=not_found
+  Done 32/32: status=not_found
+Phase 1 done: 13/32 fetched, 8 with JSON-LD
+✅ Phase 1 complete — elapsed 43s
+  Fetched 10/32 (9 ok, 0 blocked, 1 unavailable)
+  Fetched 20/32 (12 ok, 2 blocked, 6 unavailable)
+  Fetched 30/32 (13 ok, 2 blocked, 15 unavailable)
+  Fetched 32/32 (13 ok, 2 blocked, 17 unavailable)
+🔍 Google Search: 19 broken/unavailable links...
+  ✅ Row 20: snippets found via Google
+  📊 Recovered via Google: 1/19
+
+🧵 Phase 1.5: Extracting product data...
+   14 items with data, 1 batches of 15
+   🧵 Phase 1.5: batch 1/1 (14 items)...
+  [llm/xai] Calling grok-4-1-fast (extract batch), prompt=34124 chars...
+  [llm/xai] Extract batch response in 14.0s, 3071 chars
+   ✅ Batch 1/1: extracted 14/14
+🧵 Phase 1.5 done: data extracted for 14 of 32 items
+✅ Phase 1.5 complete — elapsed 150s
+
+📂 Phase 2: Categorizing products...
+Phase 2: Categorizing 32 products via LLM...
+  [llm/openai] Calling gpt-5.4-mini, prompt=6900 chars...
+  [llm/openai] Response received in 2.8s, 706 chars
+  [llm/openai] Raw response: {"items":[{"idx":0,"groups":["21","17","18","33","96"]},{"idx":1,"groups":["21","30","33","96","38"]},{"idx":2,"groups":["21","30","33","96","38"]},{"idx":3,"groups":["21","30","33","96","38"]},{"idx"
+  [llm/openai] Calling gpt-5.4-mini, prompt=2853 chars...
+  [llm/openai] Response received in 4.2s, 716 chars
+  [llm/openai] Raw response: {"items":[{"idx":15,"groups":["42","39","61","62","96"]},{"idx":16,"groups":["42","39","61","62","96"]},{"idx":17,"groups":["42","39","61","62","96"]},{"idx":18,"groups":["61","62","84","96","21"]},{"
+  [llm/openai] Calling gpt-5.4-mini, prompt=160 chars...
+  [llm/openai] Response received in 2.9s, 105 chars
+  [llm/openai] Raw response: {"items":[{"idx":30,"groups":["62","61","63","95","96"]},{"idx":31,"groups":["62","61","63","95","96"]}]}
+  Primary group 21: 9 items
+  Primary group 33: 5 items
+  Primary group 42: 4 items
+  Primary group 61: 11 items
+  Primary group 62: 3 items
+Phase 2 done
+   Group 21: 9 items
+   Group 33: 5 items
+   Group 42: 4 items
+   Group 61: 11 items
+   Group 62: 3 items
+✅ Phase 2 complete — elapsed 160s
+
+⏱ Estimated time: ~1 min (3 batches, parallel classification)
+
+🤖 Phase 3+4: AI classification (Classifier + Verifier in parallel)...
+📦 Batch 1/3: classifying 15 items (Classifier + Verifier)...
+  [prompt] 178179 chars > 120000, truncating site_summary to 3000 chars
+  [llm/xai] Calling grok-4-1-fast, prompt=31699 chars...
+  [prompt] 178179 chars > 120000, truncating site_summary to 3000 chars
+  [llm/openai] Calling gpt-5.4-mini, prompt=31699 chars...
+  [llm/openai] Response received in 8.9s, 4779 chars
+  [llm/openai] Raw response: {"items":[{"idx":0,"code":"1704909800","name_ru":"Леденцы витамин C YumEarth, Pink, 40","material":"сахарная кондитерская изделие","gender":"unisex","confidence":"medium","missing_data":"","reasoning"
+  [llm/xai] Response received in 20.7s, 4506 chars
+  [llm/xai] Raw response: {"items":[{"idx":0,"code":"2106909803","name_ru":"Леденцы витамин C unisex YumEarth, Pink, 40","material":"organic vitamin C pops","gender":"unisex","confidence":"high","missing_data":"","reasoning":"
+   ✅ Batch 1/3: 14 matches, 1 conflicts
+📦 Batch 2/3: classifying 15 items (Classifier + Verifier)...
+  [prompt] 181145 chars > 120000, truncating site_summary to 3000 chars
+  [llm/openai] Calling gpt-5.4-mini, prompt=6565 chars...
+  [prompt] 181145 chars > 120000, truncating site_summary to 3000 chars
+  [llm/xai] Calling grok-4-1-fast, prompt=6565 chars...
+  [llm/openai] Response received in 17.8s, 5688 chars
+  [llm/openai] Raw response: {"items":[{"idx":15,"code":"4202229000","name_ru":"Сумка синтетика женская ZARA, Brown","material":"синтетика","gender":"женский","confidence":"medium","missing_data":"product type ambiguous","reasoni
+  [llm/xai] Response received in 41.4s, 5851 chars
+  [llm/xai] Raw response: {"items": [
+  {
+    "idx": 15,
+    "code": "4202229000",
+    "name_ru": "Сумка синтетика женская ZARA, Brown",
+    "material": "синтетика",
+    "gender": "женская",
+    "confidence": "medium",
+    "mi
+   ✅ Batch 2/3: 12 matches, 3 conflicts
+📦 Batch 3/3: classifying 2 items (Classifier + Verifier)...
+  [llm/xai] Calling grok-4-1-fast, prompt=160 chars...
+  [llm/openai] Calling gpt-5.4-mini, prompt=160 chars...
+  [llm/openai] Response received in 5.2s, 934 chars
+  [llm/openai] Raw response: {"items":[{"idx":30,"code":"6204339000","name_ru":"Пиджак синтетика женский Zara, White, S","material":"синтетика","gender":"женский","confidence":"medium","missing_data":"composition percentages not 
+  [llm/xai] Response received in 17.8s, 1103 chars
+  [llm/xai] Raw response: {"items":[{"idx":30,"code":"6204430000","name_ru":"Пиджак синтетика женский Zara, White, S","material":"синтетика","gender":"женский","confidence":"low","missing_data":"fabric type: knit or woven not 
+   ✅ Batch 3/3: 0 matches, 2 conflicts
+✅ Phase 3+4 complete — elapsed 254s
+
+📊 Total: 26 matches (Classifier+Verifier), 6 conflicts
+
+   Conflict: row 1 — Classifier: 1704909800, Verifier: 2106909803
+   Conflict: row 24 — Classifier: 6110309900, Verifier: 6110309100
+   Conflict: row 26 — Classifier: 6109909000, Verifier: 6109902000
+⚖️ Phase 4.5: Decider arbitration for 6 conflicts...
+   ⚖️ Decider batch 1/1 (6 items)...
+  [llm/anthropic] Calling claude-sonnet-4-6, prompt=5546 chars...
+  [llm/anthropic] Response received in 20.0s, 3319 chars
+  [llm/anthropic] Raw response: [{"idx":0,"code":"1704909900","name_ru":"Леденцы органические с витамином C YumEarth, ассорти, 40 шт","material":"сахар, органические ингредиенты","gender":"unisex","confidence":"medium","missing_data
+   ✅ Arbitration: 6/6 processed
+✅ Phase 4.5 complete — elapsed 277s
+⚠️ 4 items flagged (double medium + catch-all code)
+🟡 Risk filter: 14 VERIFIED → CONFLICT (suspicious markers)
+
+   Total classified: 32/32
+
+📊 Verification results:
+🟡 Row 1/32: Code 1704909800 — needs review
+🟡 Row 2/32: Code 2106909803 — needs review
+🟡 Row 3/32: Code 2106909803 — needs review
+🟡 Row 4/32: Code 2106909803 — needs review
+🟡 Row 5/32: Code 2106909803 — needs review
+🟡 Row 6/32: Code 2106909803 — needs review
+🟡 Row 7/32: Code 2106909803 — needs review
+🟡 Row 8/32: Code 2106909803 — needs review
+🟡 Row 9/32: Code 2106909803 — needs review
+🟢 Row 10/32: Code 3303001000 ✓
+🟢 Row 11/32: Code 3303001000 ✓
+🟢 Row 12/32: Code 3303001000 ✓
+🟡 Row 13/32: Code 3304300000 — needs review
+🟡 Row 14/32: Code 3304300000 — needs review
+🟢 Row 15/32: Code 4202229000 ✓
+🟡 Row 16/32: Code 4202229000 — needs review
+🟡 Row 17/32: Code 4202229000 — needs review
+🟡 Row 18/32: Code 4202229000 — needs review
+🟢 Row 19/32: Code 6109100000 ✓
+🟢 Row 20/32: Code 6110309900 ✓
+🟡 Row 21/32: Code 6110309900 — needs review
+🟡 Row 22/32: Code 6110309900 — needs review
+🟡 Row 23/32: Code 6110309900 — needs review
+🟡 Row 24/32: Code 6110309900 — needs review
+🟢 Row 25/32: Code 6109100000 ✓
+🟡 Row 26/32: Code 6109902000 — needs review
+🟢 Row 27/32: Code 6112190000 ✓
+🟡 Row 28/32: Code 6111209000 — needs review
+🟢 Row 29/32: Code 6112190000 ✓
+🟡 Row 30/32: Code 6204339000 — needs review
+🟡 Row 31/32: Code 6204339000 — needs review
+🟡 Row 32/32: Code 6204339000 — needs review
+
+📝 Phase 5: Assembling output file...
+Phase 5: Assembling output file...
+Phase 5 done: saved 32 rows to /var/folders/y_/6_b33mp90lv5fsskdwnfn92h0000gn/T/mini_output_iat_joo3.xlsx
+✅ Phase 5 complete — file saved: 32 rows, elapsed 277s
+💾 Run saved to DB (id=11, prompt_v=15c105674ee6)
+
+✅ Pipeline done in 4.6m
+
+Reading pipeline output...
+
+💾 Results saved: /Users/fluxxion/untitled folder/Work_projects/500$/tnved-agent-3-LLM/mini_test_phase5_results.json
+
+=======================================================
+=== Phase 5 Mini-Test Results ===
+=======================================================
+Cluster                      Closed / Total     %
+-------------------------------------------------------
+БАДы                         8/9                88.9%
+Гели для ногтей              2/2                100.0%
+Костюмы синтет жен           0/3                0.0%
+Парфюм-духи                  3/3                100.0%
+Поло                         2/8                25.0%
+Спорткостюм хлопок           0/3                0.0%
+Сумки текстиль               4/4                100.0%
+───────────────────────────────────────────────────────
+ИТОГО                        19/32               59.4%  ❌
+
+Время прогона: 4.6 мин
+=======================================================
+
+=======================================================
+=== Незакрытые (13) — reasoning ===
+
+[БАДы] Леденцы витамин C YumEarth, Pink, 40
+  old=1704909800  new=1704909800  igor=2106909803  status=unchanged
+  [Cls] 1704909800 — Site says lollipops / hard candy and product is a candy item, not a supplement for HS purposes. Exact lollipop subcode is not provided in the allowed list, so using residual sugar confectionery code 1704909800.
+  [Ver] 2106909803 — Пищевая добавка с витамином C (lollipops с витамином C). ПРИОРИТЕТ-20: Все БАДы, витамины → 2106909803. Топ 9 free, organic, gluten free.
+  [Dec] Товар: леденцы/lollipops/hard candy. Категория сайта: Hard Candy & Lollipops. Это сахарные кондитерские изделия (глава 17, позиция 1704). Не шоколад (1806). Леденцы = 1704.90 (прочие сахарные кондитер
+
+[Поло] Топ синтетика женская Zara, Black / S
+  old=6106909000  new=6109902000  igor=6109100000  status=wrong_diff
+  [Cls] 6109902000 — Site says tank top and adult; no exact composition is given. Without a clear cotton indication, defaulting to other knitted tops in 6109/6110 is safest; this is a low-specificity mass-market top.
+  [Ver] 6109902000 — Майка = tank top (SITE), прочие материалы → синтетика → 6109902000. Adult.
+  [Dec] Страница 404, данные недоступны. Тип товара из извлечённых данных: tank top (майка). Майка = трикотажное изделие (глава 61). Бренд High Dive — графические футболки/одежда. Без состава — по умолчанию с
+
+[Поло] Топ синтетика женская Zara, Ecru / XS
+  old=6106909000  new=6110309900  igor=6109100000  status=wrong_diff
+  [Cls] 6110309900 — Site text indicates synthetic, contrast rib knit, satin-effect; for a knitted synthetic top the safest chapter 61 choice is 6110 for women's synthetic knitted upper garments. Exact fabric percentages are missing.
+  [Ver] 6110309900 — Топ с rib knit (SITE), синтетика → трикотаж женский 6110.30.9900 (синтетика). ПРАВИЛО 1Б: ribbed top → 6110. Конкретный материал из SITE.
+  [Dec] Not invoked (codes matched)
+
+[Поло] Топ синтетика женская Zara, White / S
+  old=6106909000  new=6110309900  igor=6109100000  status=wrong_diff
+  [Cls] 6110309900 — No site data; Zara women's synthetic top is most likely a knitted synthetic top, so 6110.30 for women/girls synthetic fibers is the best fit, but subtype is not fully certain.
+  [Ver] 6110309900 — Топ синтетика женская Zara → по аналогии с похожими (idx19), knit top → 6110309900. SITE unavailable.
+  [Dec] Not invoked (codes matched)
+
+[Поло] Топ синтетика женский Zara, Black / White, XS
+  old=6106909000  new=6110309900  igor=6109100000  status=wrong_diff
+  [Cls] 6110309900 — No site data; same Zara women's synthetic top logic. Chapter 61 knitted synthetic top, but precise subtype is uncertain.
+  [Ver] 6110309900 — Топ синтетика женская Zara → по аналогии, knit top → 6110309900. SITE unavailable.
+  [Dec] Not invoked (codes matched)
+
+[Поло] Майка хлопок женская Zara, Dark tan
+  old=6109909000  new=6110309900  igor=6109100000  status=wrong_diff
+  [Cls] 6110309900 — No site data; treated as a women's knitted synthetic top. Exact knitted subtype not confirmed.
+  [Ver] 6110309900 — Топ синтетика женская Zara → по аналогии, knit top → 6110309900. SITE unavailable.
+  [Dec] Not invoked (codes matched)
+
+[Поло] Майка прочие материалы High Dive
+  old=6109909000  new=6110309900  igor=6109100000  status=wrong_diff
+  [Cls] 6110309900 — No site data; women's synthetic top. Knitted upper garment in chapter 61 is the most likely classification.
+  [Ver] 6110309100 — Топ синтетика мужской → knit top мужской синтетика → 6110309100. SITE unavailable.
+  [Dec] Сайт недоступен. Zara, топ женский. Топ = трикотажное изделие (глава 61). Без данных о составе — по умолчанию синтетика (ПРИОРИТЕТ-9). 6109902000 = футболки/топы из шерсти или искусственных/синтетичес
+
+[Спорткостюм хлопок] Костюм спортивный синтетика женский Zara, Blue, 9-10
+  old=6112190000  new=6111209000  igor=6112120000  status=wrong_diff
+  [Cls] 6111209000 — Name explicitly says детский; the garment is a costume/suit-like apparel item from H&M. Given the ambiguity and child styling, the customer's children's apparel umbrella code is the closest fit, though the strict age/size trigger is not fully present.
+  [Ver] 6111209000 — ПРИОРИТЕТ-1: Детская одежда 'детский' в name_ru, трикотаж (костюм) → 6111209000 зонтик. SITE unavailable, но детский.
+  [Dec] Not invoked (codes matched)
+
+[Спорткостюм хлопок] Костюм синтетика детский H&M, Biały/Cinnamoroll
+  old=6112190000  new=6112190000  igor=6112120000  status=unchanged
+  [Cls] 6112190000 — Sports suit rule applies. Since material is synthetic and this looks like a tracksuit/sports set, the knit synthetic sports-suit code is the best fit. Age/size details do not clearly trigger the child umbrella rule here.
+  [Ver] 6112190000 — ПРИОРИТЕТ-17: Спортивный костюм из синтетики (трикотаж) → 6112190000. Размер 9-10 лет >6 лет/116см → не детский зонтик.
+  [Dec] Not invoked (codes matched)
+
+[Спорткостюм хлопок] Костюм синтетика мужской Adidas, M, purple
+  old=6112190000  new=6112190000  igor=6112120000  status=unchanged
+  [Cls] 6112190000 — Adidas sports suit/tracksuit is most likely knit synthetic, which maps to 6112.19. Gender does not change the customer's sports-suit code choice.
+  [Ver] 6112190000 — ПРИОРИТЕТ-17: Спортивный костюм из синтетики Adidas → 6112190000 (трикотаж).
+  [Dec] Not invoked (codes matched)
+
+[Костюмы синтет жен] Пиджак синтетика женский Zara, Stone, S
+  old=6204399000  new=6204339000  igor=6204130000  status=wrong_diff
+  [Cls] 6204339000 — A blazer/jacket without knit/woven confirmation is ambiguous between chapter 61 and 62. Since 'pиджак' strongly suggests a woven blazer/jacket and the item is women's synthetic, 6204 for women is the most likely bucket, but confidence remains low.
+  [Ver] 6204130000 — Пиджак/blazer женский синтетика → тканый по умолчанию (62), 6204130000. Нет knit → не 6104. SITE unavailable.
+  [Dec] Сайт недоступен. Пиджак женский Zara, синтетика. Пиджак может быть трикотажным (6104) или тканым (6204). Без данных о типе ткани — неопределённость. Zara часто делает трикотажные пиджаки (knit blazer)
+
+[Костюмы синтет жен] Пиджак женский Zara, White, S
+  old=6204399000  new=6204339000  igor=6204130000  status=wrong_diff
+  [Cls] 6204339000 — Пиджак/блейзер без указания состава и типа ткани нельзя классифицировать с высокой уверенностью. Для Zara наиболее вероятна тканая женская верхняя одежда из химических нитей → 6204339000.
+  [Ver] 6204430000 — Пиджак женский (blazer) Zara. SITE unavailable. Пиджаки неоднозначны: может быть knit (6104) или woven (6204). По бренду Zara mass-market пиджаки чаще тканевые (6204) из синтетики (polyester/viscose blends). Женские жакеты из синтетических нитей → 6204430000. Low confidence из-за отсутс
+  [Dec] Сайт недоступен. Пиджак женский Zara, материал не указан. Без данных о составе и типе ткани. Пиджак может быть 6104 (трикотаж) или 6204 (ткань). Выбираю 6104390000 (женский пиджак трикотажный, прочие 
+
+[Костюмы синтет жен] Пиджак женский Zara, Black, M
+  old=6204399000  new=6204339000  igor=6204130000  status=wrong_diff
+  [Cls] 6204339000 — Пиджак/блейзер без данных с сайта. По типу товара это женский тканый жакет; для масс-маркета Zara наиболее вероятен состав из синтетики → 6204339000, но уверенность только medium из-за отсутствия состава и подтверждения woven.
+  [Ver] 6204430000 — Пиджак женский (blazer) Zara. SITE unavailable. Пиджаки неоднозначны: может быть knit (6104) или woven (6204). По бренду Zara mass-market пиджаки чаще тканевые (6204) из синтетики (polyester/viscose blends). Женские жакеты из синтетических нитей → 6204430000. Low confidence из-за отсутс
+  [Dec] Сайт недоступен. Пиджак женский Zara, материал не указан. Аналогично idx=30. Выбираю 6104390000 (женский пиджак трикотажный, прочие материалы). Confidence low т.к. knit/woven и состав не определены.
+
+=======================================================
+=== Phase 3-prep enrichment results ===
+=======================================================
+Всего товаров:                    32
+С конкретным материалом:          2 / 32 = 6%
+Только общим (синтетика/хлопок):  14 / 32 = 44%
+Без материала:                    16 / 32 = 50%
+
+Примеры конкретных (до 5):
+  ✓ Сумка синтетика женская Anekke, Blue, mini
+  ✓ Топ полиамид+эластан женская Zara, Stone, S
+
+Примеры обобщённых (до 5):
+  ~ Сумка синтетика женская ZARA, Brown
+    (orig: Сумка прочие женская ZARA, Brown)
+  ~ Клатч синтетика женский Zara
+    (orig: Клатч прочие женский Zara)
+  ~ Поло синтетика женская J.Lindeberg, Ambrosia, S
+    (orig: Поло синтетика женская J.Lindeberg, Ambrosia, S)
+  ~ Майка хлопок женская Zara, Dark tan
+    (orig: Топ синтетика женская Zara, Stone / S)
+  ~ Топ синтетика женская Zara, Black, S
+    (orig: Топ синтетика женская Zara, White / S)
+
+Без материала (до 5):
+  - Леденцы витамин C YumEarth, Pink, 40
+  - Пищевая добавка витамины Carlson, 25 white
+  - Пищевая добавка Zhou Nutrition, 60 green
+  - Пищевая добавка детская California Gold, 10 ml gold
+  - Пищевая добавка лютеолин Hansen, 10g
+=======================================================

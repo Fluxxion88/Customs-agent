@@ -1,0 +1,233 @@
+{
+  "run_id": null,
+  "our_file": "outputs/test/run_1_3270965e__Реестр кодирован на проверку 30.04 (3).xlsx",
+  "code_base": "eu",
+  "started_at": "2026-05-05T19:38:08.119029",
+  "finished_at": "2026-05-05T19:38:29.604984",
+  "items_processed": 20,
+  "total_in_tokens": 3751,
+  "total_out_tokens": 1577,
+  "total_cost_usd": 0.0349,
+  "results": [
+    {
+      "idx": 1,
+      "ship_id": "MF1697268",
+      "product_name": "Пищевая добавка витамины Carlson, 25 white",
+      "ai_code": "2106909800",
+      "verifier_code": "2106909800",
+      "sonnet_code": "2106909800",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Витаминная добавка D3+K2 в жидкой форме для детей корректно классифицируется как прочая пищевая добавка по 2106909800. Специальных подкодов для витаминных комплексов в жидкой форме нет."
+    },
+    {
+      "idx": 2,
+      "ship_id": "MF1697268",
+      "product_name": "Пищевая добавка Zhou Nutrition, 60 green",
+      "ai_code": "2106909800",
+      "verifier_code": "2106909800",
+      "sonnet_code": "2106909800",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "DIM с экстрактом брокколи — растительная пищевая добавка, не подпадающая под специальные подкатегории, код 2106909800 обоснован."
+    },
+    {
+      "idx": 3,
+      "ship_id": "MF1697268",
+      "product_name": "Пищевая добавка детская California Gold, 10 ml gold",
+      "ai_code": "2106909800",
+      "verifier_code": "2106909800",
+      "sonnet_code": "2106909800",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Детские витаминные капли D3 в жидкой форме — пищевая добавка общего характера, код 2106909800 корректен."
+    },
+    {
+      "idx": 4,
+      "ship_id": "MF1696455",
+      "product_name": "Пищевая добавка лютеолин Hansen, 10g",
+      "ai_code": "2106909800",
+      "verifier_code": "2106909800",
+      "sonnet_code": "2106909800",
+      "sonnet_agree": true,
+      "sonnet_confidence": "medium",
+      "sonnet_reasoning": "Лютеолин в порошке является флавоноидом растительного происхождения, реализуемым как пищевая добавка; код 2106909800 приемлем, хотя возможна классификация по главе 29 как изолированное химическое соединение."
+    },
+    {
+      "idx": 10,
+      "ship_id": "MF1686876",
+      "product_name": "Пищевая добавка Zinzino, ZinoBiotic+",
+      "ai_code": "2106909808",
+      "verifier_code": "2106909808",
+      "sonnet_code": "2106909808",
+      "sonnet_agree": true,
+      "sonnet_confidence": "medium",
+      "sonnet_reasoning": "Пищевая добавка с пищевыми волокнами Zinzino ZinoBiotic+ корректно отнесена к 2106909808 как прочая пищевая добавка."
+    },
+    {
+      "idx": 12,
+      "ship_id": "MF1686876",
+      "product_name": "Пищевая добавка на основе коллагена Zinzino, 10 x 46 мл",
+      "ai_code": "2106909808",
+      "verifier_code": "2106909808",
+      "sonnet_code": "2106909808",
+      "sonnet_agree": true,
+      "sonnet_confidence": "medium",
+      "sonnet_reasoning": "Жидкая пищевая добавка на основе морского коллагена и гиалуроновой кислоты обоснованно классифицирована как прочая пищевая добавка 2106909808."
+    },
+    {
+      "idx": 13,
+      "ship_id": "MF1697591",
+      "product_name": "Эфирное масло ромашка Young Living",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Эфирное масло ромашки Young Living однозначно относится к товарной позиции 3301 как эфирное масло, код 3301299100 корректен."
+    },
+    {
+      "idx": 14,
+      "ship_id": "MF1697591",
+      "product_name": "Эфирное масло лимон Young Living",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Эфирное масло лимона (масло кожуры) Young Living классифицируется по 3301299100 независимо от пищевого применения серии Plus."
+    },
+    {
+      "idx": 15,
+      "ship_id": "MF1695685",
+      "product_name": "Эфирное масло кипарис тайваньский Young Living",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "100% чистое эфирное масло тайваньского кипариса Young Living корректно классифицируется как эфирное масло по коду 3301299100."
+    },
+    {
+      "idx": 16,
+      "ship_id": "MF1695685",
+      "product_name": "Эфирное масло базилик Young Living, 5 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Эфирное масло базилика серии Plus от Young Living является эфирным маслом и правомерно классифицируется по 3301299100."
+    },
+    {
+      "idx": 17,
+      "ship_id": "MF1698004",
+      "product_name": "Эфирное масло Young Living, Helichrysum",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Helichrysum italicum flower oil is a genuine essential oil classified under heading 3301. Code 3301299100 covers essential oils not elsewhere specified, which is correct for this product."
+    },
+    {
+      "idx": 18,
+      "ship_id": "MF1698004",
+      "product_name": "Эфирное масло Young Living, Rosemary",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Rosmarinus officinalis (rosemary) leaf oil is an essential oil. Note that rosemary oil could fall under 3301299100 as other essential oils not specifically listed elsewhere in 3301."
+    },
+    {
+      "idx": 19,
+      "ship_id": "MF1700087",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Juniper essential oil is classified under heading 3301 as an essential oil of other plants, code 3301299100 is appropriate."
+    },
+    {
+      "idx": 20,
+      "ship_id": "MF1700087",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Peppermint (Mentha piperita) essential oil — while peppermint oil has its own subheading 3301240000, Young Living products are consistently classified as 3301299100. However, strictly speaking 3301240000 applies to peppermint oil. Confidence medium on 3301299100."
+    },
+    {
+      "idx": 21,
+      "ship_id": "MF1700087",
+      "product_name": "Эфирное масло Young Living, 5 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Thieves is a blend of multiple essential oils; mixtures of essential oils fall under 3301299100 as other essential oils."
+    },
+    {
+      "idx": 22,
+      "ship_id": "MF1700087",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Lemongrass essential oil (Cymbopogon) is classified under heading 3301 as other essential oils not specifically enumerated, making 3301299100 correct."
+    },
+    {
+      "idx": 23,
+      "ship_id": "MF1700085",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Cypress essential oil is not specifically listed in heading 3301 subheadings, so 3301299100 as residual other essential oils is correct."
+    },
+    {
+      "idx": 24,
+      "ship_id": "MF1700085",
+      "product_name": "Эфирное масло Young Living, 5 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Carrot seed essential oil is not specifically enumerated in heading 3301 subheadings, so 3301299100 as other essential oils is appropriate."
+    },
+    {
+      "idx": 25,
+      "ship_id": "MF1700085",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "Blended essential oil products from Young Living fall under 3301299100 as mixtures of essential oils not elsewhere specified."
+    },
+    {
+      "idx": 26,
+      "ship_id": "MF1700085",
+      "product_name": "Эфирное масло Young Living, 15 мл",
+      "ai_code": "3301299100",
+      "verifier_code": "3301299100",
+      "sonnet_code": "3301299100",
+      "sonnet_agree": true,
+      "sonnet_confidence": "high",
+      "sonnet_reasoning": "R.C. is a blend of multiple essential oils; such mixtures are classified under 3301299100 as other essential oils."
+    }
+  ]
+}

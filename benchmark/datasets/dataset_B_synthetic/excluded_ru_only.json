@@ -1,0 +1,177 @@
+{
+  "dataset": "B_synthetic_excluded",
+  "version": "2026-04-27",
+  "reason": "These codes exist only in RU base. Awaiting Igor's confirmation of EU equivalents.",
+  "items": [
+    {
+      "id": "excl_001",
+      "name_ru": "Лосьоны, кондиционеры ,воски  для волос",
+      "expected_code": "3305900009",
+      "expected_chapter": "33",
+      "expected_heading": "3305",
+      "source": "igor_reference_list1",
+      "source_row": 10,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_002",
+      "name_ru": "Куртки  кожаные мужские и женские",
+      "expected_code": "4203100001",
+      "expected_chapter": "42",
+      "expected_heading": "4203",
+      "source": "igor_reference_list1",
+      "source_row": 20,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_003",
+      "name_ru": "Брюки мужские   трикотаные из  хлопка",
+      "expected_code": "6103420001",
+      "expected_chapter": "61",
+      "expected_heading": "6103",
+      "source": "igor_reference_list1",
+      "source_row": 31,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_004",
+      "name_ru": "Брюки мужские   трикотажные из  синтетики",
+      "expected_code": "6103430001",
+      "expected_chapter": "61",
+      "expected_heading": "6103",
+      "source": "igor_reference_list1",
+      "source_row": 32,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_005",
+      "name_ru": "Брюки женские  трикотажные из  шерсти",
+      "expected_code": "6104610001",
+      "expected_chapter": "61",
+      "expected_heading": "6104",
+      "source": "igor_reference_list1",
+      "source_row": 33,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_006",
+      "name_ru": "Кардигны,свитера, джемпера,худи и т.д.  Женские из кашемира",
+      "expected_code": "6110129009",
+      "expected_chapter": "61",
+      "expected_heading": "6110",
+      "source": "igor_reference_list1",
+      "source_row": 47,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_007",
+      "name_ru": "Плащи,куртки ,пальто  мужские из  хлопка",
+      "expected_code": "6201300000",
+      "expected_chapter": "62",
+      "expected_heading": "6201",
+      "source": "igor_reference_list1",
+      "source_row": 64,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_008",
+      "name_ru": "Плащи,куртки, пальто  мужские  из  синтетики",
+      "expected_code": "6201400000",
+      "expected_chapter": "62",
+      "expected_heading": "6201",
+      "source": "igor_reference_list1",
+      "source_row": 65,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_009",
+      "name_ru": "Плащи,куртки ,пальто женские из хлопка",
+      "expected_code": "6202300000",
+      "expected_chapter": "62",
+      "expected_heading": "6202",
+      "source": "igor_reference_list1",
+      "source_row": 67,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_010",
+      "name_ru": "лащи,куртки ,пальто женские из  синтетики",
+      "expected_code": "6202400009",
+      "expected_chapter": "62",
+      "expected_heading": "6202",
+      "source": "igor_reference_list1",
+      "source_row": 68,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_011",
+      "name_ru": "Пододеяльник,  простыни, наволочки",
+      "expected_code": "6302100001",
+      "expected_chapter": "63",
+      "expected_heading": "6302",
+      "source": "igor_reference_list1",
+      "source_row": 102,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_012",
+      "name_ru": "Салфетки и  скатерти",
+      "expected_code": "6302510009",
+      "expected_chapter": "63",
+      "expected_heading": "6302",
+      "source": "igor_reference_list1",
+      "source_row": 103,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_013",
+      "name_ru": "Подушки декоративные",
+      "expected_code": "9404908000",
+      "expected_chapter": "94",
+      "expected_heading": "9404",
+      "source": "igor_reference_list1",
+      "source_row": 123,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_014",
+      "name_ru": "Настенный светильник из стекла и металла",
+      "expected_code": "9405490039",
+      "expected_chapter": "94",
+      "expected_heading": "9405",
+      "source": "igor_reference_list1",
+      "source_row": 125,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_015",
+      "name_ru": "Игрушки",
+      "expected_code": "9503009909",
+      "expected_chapter": "95",
+      "expected_heading": "9503",
+      "source": "igor_reference_list1",
+      "source_row": 129,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_016",
+      "name_ru": "Настольнаые  игры",
+      "expected_code": "9504908009",
+      "expected_chapter": "95",
+      "expected_heading": "9504",
+      "source": "igor_reference_list1",
+      "source_row": 130,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    },
+    {
+      "id": "excl_017",
+      "name_ru": "Пелёнки,подгузники",
+      "expected_code": "9619008109",
+      "expected_chapter": "96",
+      "expected_heading": "9619",
+      "source": "igor_reference_list1",
+      "source_row": 136,
+      "excluded_reason": "ru_only_code_no_eu_equivalent_confirmed"
+    }
+  ]
+}

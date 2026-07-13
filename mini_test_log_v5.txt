@@ -1,0 +1,315 @@
+✅ API keys: OPENAI ✓  XAI ✓  ANTHROPIC ✓
+
+Loading files...
+  run_1: 678 rows  |  Igor: 678 rows
+
+✅ Target rows found: 32
+  БАДы: 9
+  Гели для ногтей: 2
+  Костюмы синтет жен: 3
+  Парфюм-духи: 3
+  Поло: 8
+  Спорткостюм хлопок: 3
+  Сумки текстиль: 4
+
+Building mini-input Excel (32 rows)...
+  Saved mini-input: /var/folders/y_/6_b33mp90lv5fsskdwnfn92h0000gn/T/mini_input_y3iq5hpi.xlsx
+
+============================================================
+🚀 Starting pipeline on 32 rows (mode=fill, code_base=eu)...
+============================================================
+
+🇪🇺 Code base: EU Combined Nomenclature (TARIC)
+📦 Filling codes: 32 items (from 32 rows)
+
+🔍 Phase 1: Fetching product pages (Playwright)...
+Phase 1: Fetching 32 product URLs (Playwright)...
+  [browser] Launched PID=None
+  Fetching 1/32: https://api-comms.iherb.com/gateway/comms/ct?pl=szaZdnWGQQESfTSulhev8zGTKFBnLZVe...
+  Fetching 2/32: https://api-comms.iherb.com/gateway/comms/ct?pl=6sqEf00YmmkhyKXVnHt-uZK7V2ae4Zzp...
+  Fetching 3/32: https://api-comms.iherb.com/gateway/comms/ct?pl=5mpEAQab0QKp334k0xIxzh4fuYQbDSx4...
+  Fetching 4/32: https://api-comms.iherb.com/gateway/comms/ct?pl=TpfRUXmo8nlUO1WDsK4m7n8sXuOCQzB7...
+  Fetching 5/32: https://www.hansensupplements.com/products/luteolin?variant=48876214747484...
+  [DEBUG] Row 3: http_status=403, redirected_to=https://www.iherb.com/pr/california-gold-nutrition-baby-vitamin-d3-drops-10-mcg-400-iu-0-34-fl-oz-10, title=Just a moment...
+  [DEBUG] Row 3: content_check={'hasPrice': False, 'hasCart': False, 'hasJsonLd': False, 'hasOgProduct': False, 'bodyLen': 261}, has_product=False
+  [DEBUG] Row 2: http_status=200, redirected_to=https://www.iherb.com/pr/zhou-nutrition-dim-active-with-activated-broccoli-extract-60-veggie-capsule, title=Zhou Nutrition, DIM Active™ With Activated Broccoli Extract,
+  [DEBUG] Row 2: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 10399}, has_product=True
+  [DEBUG] Row 4: http_status=200, redirected_to=https://www.hansensupplements.com/products/luteolin?variant=48876214747484, title=Luteolin 98%+ powder • Pure, Tested, Scandinavian – Hansen S
+  [DEBUG] Row 4: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': True, 'bodyLen': 4193}, has_product=True
+  [DEBUG] Row 0: http_status=200, redirected_to=https://www.iherb.com/pr/yumearth-organic-vitamin-c-pops-assorted-40-individually-wrapped-pops-8-7-o, title=YumEarth, Organic Vitamin C Pops, Assorted, 40 Individually 
+  [DEBUG] Row 0: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 10264}, has_product=True
+  [DEBUG] Row 1: http_status=200, redirected_to=https://www.iherb.com/pr/carlson-kid-s-super-daily-d3-k2-0-34-fl-oz-10-16-ml/78649?utm_source=messag, title=Carlson, Kid's Super Daily® D3 + K2, 0.34 fl oz (10.16 ml)
+  [DEBUG] Row 1: content_check={'hasPrice': True, 'hasCart': True, 'hasJsonLd': True, 'hasOgProduct': False, 'bodyLen': 10716}, has_product=True
+  Done 1/32: status=ok
+  Done 2/32: status=ok
+  Done 3/32: status=ok
+  Done 4/32: status=not_found
+  Done 5/32: status=ok
+  Fetching 6/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/300310...
+  Fetching 7/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/301390...
+  Fetching 8/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/302100...
+  Fetching 9/32: https://www.zinzino.com/shop/2020198155/PL/en-GB/products/shop/302800...
+  Fetching 10/32: https://www.chanel.com/pl/zapachy/p/122300/sycomore-les-exclusifs-de-chanel-woda...
+  Done 6/32: status=ok
+  Done 7/32: status=ok
+  Done 8/32: status=ok
+  Done 9/32: status=ok
+  Done 10/32: status=not_found
+  Fetching 11/32: https://www.ebay.com/itm/276668367079?_skw=Soleil+de+Jade+Louis+Feraud&itmmeta=0...
+  Fetching 12/32: https://www.notino.pl/escada/show-me-love-woda-perfumowana-dla-kobiet-6817087/p-...
+  Fetching 13/32: https://www.amazon.de/-/en/dp/B0BVRNRD9D...
+  Fetching 14/32: https://www.amazon.de/-/en/dp/B0BLHDHY7P...
+  Fetching 15/32: https://anekke.es/products/bandolera-azul-marino-essentials?_pos=1&_psq=Navy-blu...
+  Done 11/32: status=not_found
+  Done 12/32: status=ok
+  Done 13/32: status=blocked
+  Done 14/32: status=blocked
+  Done 15/32: status=ok
+  Fetching 16/32: https://www.zara.com/pl/en/braided-tote-bag-p16114710.html?v1=495669956...
+  Fetching 17/32: https://www.zara.com/pl/pl/duza-kosmetyczka-papierowa-p14712700.html?v1=50236861...
+  Fetching 18/32: https://www2.hm.com/pl_pl/productpage.1326893001.html...
+  Fetching 19/32: https://share.google/7qxmLiyZso6u3Z2mv...
+  Fetching 20/32: https://www.zara.com/pl/en/rib-knit-top-with-contrast-piping-p02893021.html?v1=5...
+  Done 16/32: status=not_found
+  Done 17/32: status=not_found
+  Done 18/32: status=not_found
+  Done 19/32: status=ok
+  Done 20/32: status=not_found
+  Fetching 21/32: https://www.zara.com/pl/en/sleeveless-top-p03641871.html?v1=503421019&utm_campai...
+  Fetching 22/32: https://www.zara.com/pl/en/zw-collection-embroidered-sleeveless-top-p05107045.ht...
+  Fetching 23/32: https://www.zara.com/pl/en/bandeau-sweetheart-neckline-top-p03641303.html?v1=496...
+  Fetching 24/32: https://www.zara.com/pl/en/zw-collection-contrast-lace-top-p06895040.html?v1=495...
+  Fetching 25/32: https://www.zara.com/pl/en/chunky-knit-top-p02893040.html?v1=506833346&utm_campa...
+  Done 21/32: status=not_found
+  Done 22/32: status=not_found
+  Done 23/32: status=not_found
+  Done 24/32: status=not_found
+  Done 25/32: status=not_found
+  Fetching 26/32: https://highdiveapparel.com/products/heavy-faded-eucalyptus-tee?variant=53481735...
+  Fetching 27/32: https://www.zara.com/pl/pl/spodnie-carpenter-z-dzianiny-dresowej-p04729720.html?...
+  Fetching 28/32: https://www2.hm.com/pl_pl/productpage.1297208002.html?imwidth=264...
+  Fetching 29/32: https://www.zalando.pl/adidas-sportswear-sweter-ice-purple-multicolor-adq21j022-...
+  Fetching 30/32: https://www.zara.com/pl/pl/marynarka-z-wysokim-ko%C5%82nierzem-z-kolekcji-zw-p03...
+  Done 26/32: status=ok
+  Done 27/32: status=not_found
+  Done 28/32: status=not_found
+  Done 29/32: status=timeout
+  Done 30/32: status=not_found
+  Fetching 31/32: https://www.zara.com/pl/en/oversize-double-breasted-blazer-p02753122.html?v1=503...
+  Fetching 32/32: https://www.zara.com/pl/pl/marynarka-z-paskiem-i-z%C5%82ota-klamra-p02628597.htm...
+  Done 31/32: status=not_found
+  Done 32/32: status=not_found
+Phase 1 done: 12/32 fetched, 7 with JSON-LD
+✅ Phase 1 complete — elapsed 51s
+  Fetched 10/32 (8 ok, 0 blocked, 2 unavailable)
+  Fetched 20/32 (11 ok, 2 blocked, 7 unavailable)
+  Fetched 30/32 (12 ok, 2 blocked, 15 unavailable, 1 timeout)
+  Fetched 32/32 (12 ok, 2 blocked, 17 unavailable, 1 timeout)
+🔍 Google Search: 20 broken/unavailable links...
+
+🧵 Phase 1.5: Extracting product data...
+   12 items with data, 1 batches of 15
+   🧵 Phase 1.5: batch 1/1 (12 items)...
+  [llm/xai] Calling grok-4-1-fast (extract batch), prompt=29449 chars...
+  [llm/xai] Extract batch response in 50.9s, 2447 chars
+   ✅ Batch 1/1: extracted 11/12
+🧵 Phase 1.5 done: data extracted for 11 of 32 items
+✅ Phase 1.5 complete — elapsed 199s
+
+📂 Phase 2: Categorizing products...
+Phase 2: Categorizing 32 products via LLM...
+  [llm/openai] Calling gpt-5.4-mini, prompt=6414 chars...
+  [llm/openai] Response received in 3.1s, 706 chars
+  [llm/openai] Raw response: {"items":[{"idx":0,"groups":["21","17","18","30","95"]},{"idx":1,"groups":["21","30","29","38","33"]},{"idx":2,"groups":["21","30","29","38","33"]},{"idx":3,"groups":["21","30","29","38","33"]},{"idx"
+  [llm/openai] Calling gpt-5.4-mini, prompt=2367 chars...
+  [llm/openai] Response received in 3.4s, 716 chars
+  [llm/openai] Raw response: {"items":[{"idx":15,"groups":["42","39","18","61","62"]},{"idx":16,"groups":["42","39","18","61","62"]},{"idx":17,"groups":["42","39","18","61","62"]},{"idx":18,"groups":["61","62","84","39","96"]},{"
+  [llm/openai] Calling gpt-5.4-mini, prompt=160 chars...
+  [llm/openai] Response received in 1.7s, 105 chars
+  [llm/openai] Raw response: {"items":[{"idx":30,"groups":["62","61","94","39","96"]},{"idx":31,"groups":["62","61","94","39","96"]}]}
+  Primary group 21: 9 items
+  Primary group 33: 5 items
+  Primary group 42: 4 items
+  Primary group 61: 11 items
+  Primary group 62: 3 items
+Phase 2 done
+   Group 21: 9 items
+   Group 33: 5 items
+   Group 42: 4 items
+   Group 61: 11 items
+   Group 62: 3 items
+✅ Phase 2 complete — elapsed 208s
+
+⏱ Estimated time: ~1 min (3 batches, parallel classification)
+
+🤖 Phase 3+4: AI classification (Classifier + Verifier in parallel)...
+📦 Batch 1/3: classifying 15 items (Classifier + Verifier)...
+  [prompt] 216669 chars > 120000, truncating site_summary to 3000 chars
+  [llm/xai] Calling grok-4-1-fast, prompt=27850 chars...
+  [prompt] 216669 chars > 120000, truncating site_summary to 3000 chars
+  [llm/openai] Calling gpt-5.4-mini, prompt=27850 chars...
+  [llm/openai] Response received in 11.8s, 4633 chars
+  [llm/openai] Raw response: {"items":[{"idx":0,"code":"1704909800","name_ru":"Леденцы витамин C YumEarth, Pink, 40","material":"сахарная кондитерская изделие с витамином C","gender":"","confidence":"high","missing_data":"","reas
+  [llm/xai] Response received in 20.2s, 3734 chars
+  [llm/xai] Raw response: {"items":[{"idx":0,"code":"2106909803","name_ru":"Леденцы витамин C YumEarth, Pink, 40","material":"","gender":"","confidence":"high","missing_data":"","reasoning":"Пищевая добавка с витамином C в фор
+   ✅ Batch 1/3: 14 matches, 1 conflicts
+📦 Batch 2/3: classifying 15 items (Classifier + Verifier)...
+  [prompt] 181532 chars > 120000, truncating site_summary to 3000 chars
+  [llm/xai] Calling grok-4-1-fast, prompt=4867 chars...
+  [prompt] 181532 chars > 120000, truncating site_summary to 3000 chars
+  [llm/openai] Calling gpt-5.4-mini, prompt=4867 chars...
+  [llm/openai] Response received in 13.4s, 4477 chars
+  [llm/openai] Raw response: {"items":[{"idx":15,"code":"4202229000","name_ru":"Сумка синтетика женская ZARA, Brown","material":"синтетика","gender":"женский","confidence":"medium","missing_data":"","reasoning":"Сумка/шопер из си
+  [llm/xai] Response received in 24.7s, 4258 chars
+  [llm/xai] Raw response: {"items":[{"idx":15,"code":"4202229000","name_ru":"Сумка текстиль женская Zara, Brown","material":"текстиль","gender":"женская","confidence":"medium","missing_data":"material not specified","reasoning
+   ✅ Batch 2/3: 13 matches, 2 conflicts
+📦 Batch 3/3: classifying 2 items (Classifier + Verifier)...
+  [llm/xai] Calling grok-4-1-fast, prompt=160 chars...
+  [llm/openai] Calling gpt-5.4-mini, prompt=160 chars...
+  [llm/openai] Response received in 5.8s, 1082 chars
+  [llm/openai] Raw response: {"items":[{"idx":30,"code":"6204339000","name_ru":"Пиджак женский Zara, White, S","material":"","gender":"женский","confidence":"low","missing_data":"fabric type: knit or woven not specified; composit
+  [llm/xai] Response received in 19.4s, 1121 chars
+  [llm/xai] Raw response: {"items":[{"idx":30,"code":"6204130000","name_ru":"Пиджак тканый синтетика женский Zara, White, S","material":"синтетика","gender":"женский","confidence":"medium","missing_data":"fabric type: knit or 
+   ✅ Batch 3/3: 0 matches, 2 conflicts
+✅ Phase 3+4 complete — elapsed 286s
+
+📊 Total: 27 matches (Classifier+Verifier), 5 conflicts
+
+   Conflict: row 1 — Classifier: 1704909800, Verifier: 2106909803
+   Conflict: row 17 — Classifier: 4202390000, Verifier: 4202229000
+   Conflict: row 29 — Classifier: 6112190000, Verifier: 6112120000
+⚖️ Phase 4.5: Decider arbitration for 5 conflicts...
+   ⚖️ Decider batch 1/1 (5 items)...
+  [llm/anthropic] Calling claude-sonnet-4-6, prompt=4631 chars...
+  [llm/anthropic] Response received in 21.3s, 3062 chars
+  [llm/anthropic] Raw response: [{"idx":0,"code":"1704909900","name_ru":"Леденцы витамин C YumEarth, Assorted, 40шт","material":"органический тростниковый сахар, органический сироп из коричневого риса","gender":"","confidence":"high
+   ✅ Arbitration: 5/5 processed
+✅ Phase 4.5 complete — elapsed 310s
+⚠️ 2 items flagged (double medium + catch-all code)
+⚠️ 2 items flagged due to low confidence
+🟡 Risk filter: 10 VERIFIED → CONFLICT (suspicious markers)
+
+   Total classified: 32/32
+
+📊 Verification results:
+🟡 Row 1/32: Code 1704909800 — needs review
+🟡 Row 2/32: Code 2106909803 — needs review
+🟡 Row 3/32: Code 2106909803 — needs review
+🟡 Row 4/32: Code 2106909803 — needs review
+🟡 Row 5/32: Code 2106909803 — needs review
+🟡 Row 6/32: Code 2106909803 — needs review
+🟡 Row 7/32: Code 2106909803 — needs review
+🟡 Row 8/32: Code 2106909803 — needs review
+🟡 Row 9/32: Code 2106909803 — needs review
+🟢 Row 10/32: Code 3303001000 ✓
+🟢 Row 11/32: Code 3303001000 ✓
+🟢 Row 12/32: Code 3303001000 ✓
+🟢 Row 13/32: Code 3304300000 ✓
+🟢 Row 14/32: Code 3304300000 ✓
+🟢 Row 15/32: Code 4202229000 ✓
+🟡 Row 16/32: Code 4202229000 — needs review
+🟡 Row 17/32: Code 4202390000 — needs review
+🟡 Row 18/32: Code 4202229000 — needs review
+🟢 Row 19/32: Code 6109100000 ✓
+🟢 Row 20/32: Code 6109100000 ✓
+🟢 Row 21/32: Code 6109100000 ✓
+🟢 Row 22/32: Code 6109100000 ✓
+🟢 Row 23/32: Code 6109100000 ✓
+🟢 Row 24/32: Code 6109100000 ✓
+🟢 Row 25/32: Code 6109100000 ✓
+🟢 Row 26/32: Code 6109100000 ✓
+🟡 Row 27/32: Code 6112120000 — needs review
+🟢 Row 28/32: Code 6111209000 ✓
+🟢 Row 29/32: Code 6112190000 ✓
+🟢 Row 30/32: Code 6204130000 ✓
+🟡 Row 31/32: Code 6204130000 — needs review
+🟡 Row 32/32: Code 6204130000 — needs review
+
+📝 Phase 5: Assembling output file...
+Phase 5: Assembling output file...
+Phase 5 done: saved 32 rows to /var/folders/y_/6_b33mp90lv5fsskdwnfn92h0000gn/T/mini_output_8q0iaap8.xlsx
+✅ Phase 5 complete — file saved: 32 rows, elapsed 310s
+💾 Run saved to DB (id=13, prompt_v=37709420afca)
+
+✅ Pipeline done in 5.2m
+
+Reading pipeline output...
+
+💾 Results saved: /Users/fluxxion/untitled folder/Work_projects/500$/tnved-agent-3-LLM/mini_test_phase5_results.json
+
+=======================================================
+=== Phase 5 Mini-Test Results ===
+=======================================================
+Cluster                      Closed / Total     %
+-------------------------------------------------------
+БАДы                         8/9                88.9%
+Гели для ногтей              2/2                100.0%
+Костюмы синтет жен           3/3                100.0%
+Парфюм-духи                  3/3                100.0%
+Поло                         8/8                100.0%
+Спорткостюм хлопок           1/3                33.3%
+Сумки текстиль               3/4                75.0%
+───────────────────────────────────────────────────────
+ИТОГО                        28/32               87.5%  ✅
+
+Время прогона: 5.2 мин
+=======================================================
+
+=======================================================
+=== Незакрытые (4) — reasoning ===
+
+[БАДы] Леденцы витамин C YumEarth, Pink, 40
+  old=1704909800  new=1704909800  igor=2106909803  status=unchanged
+  [Cls] 1704909800 — По сайту это hard candy / lollipops, не БАД. Для леденцов подходит глава 17, позиция 1704, прочие сахарные кондитерские изделия. Наличие витамина C не меняет товар на пищевую добавку.
+  [Ver] 2106909803 — Пищевая добавка с витамином C в форме леденцов (candy). ПРИОРИТЕТ-20: БАДы и витамины → 2106909803.
+  [Dec] Леденцы (lollipops/pops) = boiled sweets → 1704907100 (Boiled sweets, whether or not filled). Органические леденцы с витамином C на сахарной основе. Глава 17, позиция 1704.90.71.
+
+[Сумки текстиль] Сумка прочие материалы H&M
+  old=4202390000  new=4202390000  igor=4202229000  status=unchanged
+  [Cls] 4202390000 — Клатч из прочих материалов (не кожа) → 4202390000 по правилу для кошельков/косметичек/клатчей из прочих материалов.
+  [Ver] 4202390000 — Клатч - маленькая сумка (handbag), из прочих материалов → 4202229000 (не косметичка). SITE unavailable.
+  [Dec] Клатч = небольшая сумочка/кошелёк без ручки. По ПРИОРИТЕТ-13: косметички/кошельки/чехлы из прочих материалов (синтетика, текстиль) → 4202390000. Данные с сайта недоступны, материал неизвестен. Zara — 
+
+[Спорткостюм хлопок] Костюм спортивный синтетика женский Zara, Blue, 9-10
+  old=6112190000  new=6111209000  igor=6112120000  status=wrong_diff
+  [Cls] 6111209000 — В name_ru явно есть 'детский', значит срабатывает детский зонтик. Для детских трикотажных спортивных костюмов используется 6111209000, без учета пола и материала.
+  [Ver] 6111209000 — ПРИОРИТЕТ-1G: 'детский' в name_ru → трикотажный детский костюм → 6111209000.
+  [Dec] Not invoked (codes matched)
+
+[Спорткостюм хлопок] Костюм синтетика мужской Adidas, M, purple
+  old=6112190000  new=6112190000  igor=6112120000  status=unchanged
+  [Cls] 6112190000 — Спортивный костюм мужской, трикотажный, из синтетики → 6112190000.
+  [Ver] 6112190000 — Пример Adidas tracksuit men → 6112120000.
+  [Dec] Спортивный костюм Adidas из синтетики. По ПРИОРИТЕТ-17: спортивный костюм из синтетики (трикотаж) → 6112190000. Adidas — спортивный бренд, костюм трикотажный синтетический.
+
+=======================================================
+=== Phase 3-prep enrichment results ===
+=======================================================
+Всего товаров:                    32
+С конкретным материалом:          2 / 32 = 6%
+Только общим (синтетика/хлопок):  8 / 32 = 25%
+Без материала:                    22 / 32 = 69%
+
+Примеры конкретных (до 5):
+  ✓ Сумка синтетика женская Anekke, blue, mini
+  ✓ Майка прочие материалы High Dive, tank top
+
+Примеры обобщённых (до 5):
+  ~ Сумка синтетика женская ZARA, Brown
+    (orig: Сумка прочие женская ZARA, Brown)
+  ~ Клатч синтетика женский Zara
+    (orig: Сумка прочие материалы H&M)
+  ~ Топ синтетика женская Zara, Stone, S
+    (orig: Топ синтетика женская Zara, Stone / S)
+  ~ Топ синтетика женская Zara, Black, S
+    (orig: Топ синтетика женская Zara, Black / S)
+  ~ Топ синтетика женская Zara, Ecru, XS
+    (orig: Топ синтетика женская Zara, Ecru / XS)
+
+Без материала (до 5):
+  - Леденцы витамин C YumEarth, Pink, 40
+  - Пищевая добавка витамины Carlson, 25 white
+  - Пищевая добавка Zhou Nutrition, 60 green
+  - Пищевая добавка детская California Gold, 10 ml gold
+  - Пищевая добавка лютеолин Hansen, 10g
+=======================================================
