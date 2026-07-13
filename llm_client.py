@@ -29,6 +29,10 @@ from config import (
     XAI_MODEL,
     ANTHROPIC_API_KEY,
     ANTHROPIC_MODEL,
+    NEBIUS_API_KEY,
+    NEBIUS_BASE_URL,
+    NEBIUS_CLASSIFY_MODEL,
+    NEBIUS_VERIFY_MODEL,
 )
 
 # ── OpenAI client (Phase 2 + Phase 3) ────────────────────────────────
@@ -40,7 +44,7 @@ class LLMClient:
     """Thread-safe OpenAI client with rate limiter and retry logic."""
 
     def __init__(self):
-        self._client = openai.OpenAI(api_key=OPENAI_API_KEY, timeout=CLIENT_TIMEOUT)
+        self._client = openai.OpenAI(api_key=NEBIUS_API_KEY, base_url=NEBIUS_BASE_URL, timeout=CLIENT_TIMEOUT)
         self._last_request_time = 0.0
         self._lock = threading.Lock()
 
@@ -56,28 +60,27 @@ class LLMClient:
 
     def _call_raw(self, prompt: str, system_prompt: str) -> list[dict]:
         """Single synchronous OpenAI call. Returns parsed JSON."""
-        print(f"  [llm/openai] Calling {OPENAI_MODEL}, prompt={len(prompt)} chars...")
+        print(f"  [llm/nebius-classifier] Calling {NEBIUS_CLASSIFY_MODEL}, prompt={len(prompt)} chars...")
         t0 = time.time()
         enhanced_system = system_prompt + '\n\nCRITICAL: Always return a JSON object with key "items" containing an array of results for ALL input items. Format: {"items": [...]}. Even for a single item, wrap it in the items array.'
 
         response = self._client.chat.completions.create(
-            model=OPENAI_MODEL,
+            model=NEBIUS_CLASSIFY_MODEL,
             messages=[
-                {"role": "developer", "content": enhanced_system},
+                {"role": "system", "content": enhanced_system},
                 {"role": "user", "content": prompt},
             ],
-            max_completion_tokens=4096,
-            reasoning_effort="low",
+            max_tokens=4096,
             response_format={"type": "json_object"},
         )
         elapsed = time.time() - t0
         text = (response.choices[0].message.content or "").strip()
-        print(f"  [llm/openai] Response received in {elapsed:.1f}s, {len(text)} chars")
-        print(f"  [llm/openai] Raw response: {text[:200]}")
+        print(f"  [llm/nebius-classifier] Response received in {elapsed:.1f}s, {len(text)} chars")
+        print(f"  [llm/nebius-classifier] Raw response: {text[:200]}")
 
         # Empty response = possible silent rate limit / server issue
         if len(text) == 0:
-            print(f"  [llm/openai] WARNING: empty response, pausing 10s before retry...")
+            print(f"  [llm/nebius-classifier] WARNING: empty response, pausing 10s before retry...")
             time.sleep(10)
             raise json.JSONDecodeError("Empty response from OpenAI", "", 0)
 
@@ -114,20 +117,20 @@ class LLMClient:
                 last_error = e
                 if self._is_rate_limit(e):
                     if attempt == 0:
-                        print(f"  [llm/openai] 429 rate limit, pausing 30s...")
+                        print(f"  [llm/nebius-classifier] 429 rate limit, pausing 30s...")
                         time.sleep(30)
                         continue
                     else:
                         raise
                 if self._is_server_error(e):
                     if attempt < 2:
-                        print(f"  [llm/openai] Server error attempt {attempt + 1}/3, pausing 5s...")
+                        print(f"  [llm/nebius-classifier] Server error attempt {attempt + 1}/3, pausing 5s...")
                         time.sleep(5)
                         continue
                     raise Exception(f"All 3 attempts failed (server error). Last: {str(e)[:100]}")
                 if isinstance(e, json.JSONDecodeError):
                     if attempt < 2:
-                        print(f"  [llm/openai] JSON parse error attempt {attempt + 1}/3, retrying...")
+                        print(f"  [llm/nebius-classifier] JSON parse error attempt {attempt + 1}/3, retrying...")
                         continue
                     raise
                 raise
@@ -139,7 +142,7 @@ class LLMClient:
             return self._attempt(prompt, system_prompt)
         except Exception as e:
             if self._is_rate_limit(e):
-                print(f"  [llm/openai] 429 on quick call, pausing 30s...")
+                print(f"  [llm/nebius-classifier] 429 on quick call, pausing 30s...")
                 time.sleep(30)
                 return self._attempt(prompt, system_prompt)
             raise
@@ -150,7 +153,7 @@ class LLMClient:
             return self._attempt(prompt, system_prompt)
         except Exception as e:
             if self._is_rate_limit(e):
-                print(f"  [llm/openai] 429 on flash call, pausing 30s...")
+                print(f"  [llm/nebius-classifier] 429 on flash call, pausing 30s...")
                 time.sleep(30)
                 return self._attempt(prompt, system_prompt)
             raise
@@ -166,8 +169,8 @@ class XAIClient:
 
     def __init__(self):
         self._client = openai.OpenAI(
-            api_key=XAI_API_KEY,
-            base_url=XAI_BASE_URL,
+            api_key=NEBIUS_API_KEY,
+            base_url=NEBIUS_BASE_URL,
             timeout=CLIENT_TIMEOUT,
         )
         self._last_request_time = 0.0
@@ -183,12 +186,12 @@ class XAIClient:
 
     def _call_raw(self, prompt: str, system_prompt: str) -> list[dict]:
         """Single xAI call. Uses role='system' (NOT 'developer'), max_tokens (NOT max_completion_tokens)."""
-        print(f"  [llm/xai] Calling {XAI_MODEL}, prompt={len(prompt)} chars...")
+        print(f"  [llm/nebius-verifier] Calling {NEBIUS_VERIFY_MODEL}, prompt={len(prompt)} chars...")
         t0 = time.time()
         enhanced_system = system_prompt + '\n\nCRITICAL: Always return a JSON object with key "items" containing an array of results for ALL input items. Format: {"items": [...]}. Even for a single item, wrap it in the items array.'
 
         response = self._client.chat.completions.create(
-            model=XAI_MODEL,
+            model=NEBIUS_VERIFY_MODEL,
             messages=[
                 {"role": "system", "content": enhanced_system},
                 {"role": "user", "content": prompt},
@@ -199,8 +202,8 @@ class XAIClient:
         )
         elapsed = time.time() - t0
         text = (response.choices[0].message.content or "").strip()
-        print(f"  [llm/xai] Response received in {elapsed:.1f}s, {len(text)} chars")
-        print(f"  [llm/xai] Raw response: {text[:200]}")
+        print(f"  [llm/nebius-verifier] Response received in {elapsed:.1f}s, {len(text)} chars")
+        print(f"  [llm/nebius-verifier] Raw response: {text[:200]}")
 
         if text.startswith("```"):
             text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
@@ -219,7 +222,7 @@ class XAIClient:
         """Single xAI call returning raw text (no JSON parsing). For short extractions."""
         self._wait_rate_limit()
         response = self._client.chat.completions.create(
-            model=XAI_MODEL,
+            model=NEBIUS_VERIFY_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt},
@@ -235,7 +238,7 @@ class XAIClient:
             return self._call_raw_text(prompt, system_prompt, max_tokens)
         except Exception as e:
             if isinstance(e, openai.RateLimitError):
-                print(f"  [llm/xai] 429 on extract call, pausing 30s...")
+                print(f"  [llm/nebius-verifier] 429 on extract call, pausing 30s...")
                 time.sleep(30)
                 return self._call_raw_text(prompt, system_prompt, max_tokens)
             raise
@@ -243,17 +246,17 @@ class XAIClient:
     def call_extract_batch(self, prompt: str, system_prompt: str, max_tokens: int = 4096, timeout: int = 120) -> list[dict]:
         """Batch extraction call with JSON response and custom timeout."""
         self._wait_rate_limit()
-        print(f"  [llm/xai] Calling {XAI_MODEL} (extract batch), prompt={len(prompt)} chars...")
+        print(f"  [llm/nebius-verifier] Calling {NEBIUS_VERIFY_MODEL} (extract batch), prompt={len(prompt)} chars...")
         t0 = time.time()
         enhanced_system = system_prompt + '\n\nCRITICAL: Return a JSON object {"items": [...]} with one entry per product. Preserve idx field.'
 
         client = openai.OpenAI(
-            api_key=XAI_API_KEY,
-            base_url=XAI_BASE_URL,
+            api_key=NEBIUS_API_KEY,
+            base_url=NEBIUS_BASE_URL,
             timeout=float(timeout),
         )
         response = client.chat.completions.create(
-            model=XAI_MODEL,
+            model=NEBIUS_VERIFY_MODEL,
             messages=[
                 {"role": "system", "content": enhanced_system},
                 {"role": "user", "content": prompt},
@@ -264,7 +267,7 @@ class XAIClient:
         )
         elapsed = time.time() - t0
         text = (response.choices[0].message.content or "").strip()
-        print(f"  [llm/xai] Extract batch response in {elapsed:.1f}s, {len(text)} chars")
+        print(f"  [llm/nebius-verifier] Extract batch response in {elapsed:.1f}s, {len(text)} chars")
 
         if text.startswith("```"):
             text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
@@ -293,20 +296,20 @@ class XAIClient:
                 last_error = e
                 if isinstance(e, openai.RateLimitError):
                     if attempt == 0:
-                        print(f"  [llm/xai] 429 rate limit, pausing 30s...")
+                        print(f"  [llm/nebius-verifier] 429 rate limit, pausing 30s...")
                         time.sleep(30)
                         continue
                     else:
                         raise
                 if isinstance(e, (openai.APITimeoutError, openai.APIConnectionError, openai.InternalServerError)):
                     if attempt < 2:
-                        print(f"  [llm/xai] Server error attempt {attempt + 1}/3, pausing 5s...")
+                        print(f"  [llm/nebius-verifier] Server error attempt {attempt + 1}/3, pausing 5s...")
                         time.sleep(5)
                         continue
                     raise Exception(f"All 3 attempts failed (xAI server error). Last: {str(e)[:100]}")
                 if isinstance(e, json.JSONDecodeError):
                     if attempt < 2:
-                        print(f"  [llm/xai] JSON parse error attempt {attempt + 1}/3, retrying...")
+                        print(f"  [llm/nebius-verifier] JSON parse error attempt {attempt + 1}/3, retrying...")
                         continue
                     raise
                 raise
@@ -341,8 +344,8 @@ class AnthropicClient:
 
         # Anthropic has no response_format — instruct in system prompt
         enhanced_system = system_prompt + (
-            '\n\nКРИТИЧНО: верни ТОЛЬКО компактный JSON массив в одну строку. '
-            'Без переносов строк, без отступов, без markdown, без ```json, без пояснений.'
+            '\n\nCRITICAL: return ONLY a compact JSON array on a single line. '
+            'No line breaks, no indentation, no markdown, no ```json, no explanations.'
         )
 
         response = self._client.messages.create(

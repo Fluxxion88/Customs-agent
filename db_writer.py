@@ -14,7 +14,7 @@ def _safe_str(v):
 
 
 def _json_safe(obj):
-    """Гарантированно сериализуемый JSON-объект (без datetime, custom classes etc.)"""
+    """Guaranteed JSON-serializable object (no datetime, custom classes etc.)"""
     if obj is None:
         return None
     return json.loads(json.dumps(obj, default=str, ensure_ascii=False))
@@ -38,7 +38,7 @@ def persist_run(
     original_output_path: "str | None" = None,
     sort_order: "list[int] | None" = None,
 ) -> "int | None":
-    """Записать прогон + все items одной транзакцией. Вернуть run.id или None при ошибке."""
+    """Persist the run + all items in a single transaction. Return run.id or None on error."""
     # Read source file bytes for BLOB storage (non-blocking — if file unreadable, skip)
     _source_bytes: bytes | None = None
     try:
@@ -141,8 +141,8 @@ def record_corrections_upload(
     rows: list,
     xlsx_data: "bytes | None" = None,
 ) -> dict:
-    """Для каждой строки находит последний Item с таким shipment_id,
-    создаёт Correction. Возвращает stats."""
+    """For each row, finds the latest Item with that shipment_id and
+    creates a Correction. Returns stats."""
     from pipeline_runner import normalize_code  # local import to avoid circular
 
     session = SessionLocal()
@@ -171,8 +171,8 @@ def record_corrections_upload(
         def _norm_url(s):
             return str(s or "").strip().rstrip("/").lower()
 
-        # Индекс Item-ов по (shipment_id, normalized_url). Грузим один раз все Item
-        # с встречающимися shipment_id, сортируем по id убыв. (свежий прогон — первым).
+        # Index of Items by (shipment_id, normalized_url). Load all Items with the
+        # encountered shipment_ids once, sorted by id descending (newest run first).
         items_by_key = defaultdict(list)
         items_by_ship = defaultdict(list)
         all_ship_ids = {r.get("shipment_id") for r in rows if r.get("shipment_id")}
@@ -199,18 +199,18 @@ def record_corrections_upload(
             target_name = _norm_name(r.get("name"))
             url_norm = _norm_url(r.get("url"))
 
-            # 1. Кандидаты по (shipment_id + url), не использованные
+            # 1. Candidates by (shipment_id + url), not yet used
             candidates = [it for it in items_by_key.get((ship_id, url_norm), [])
                           if it.id not in used_item_ids]
 
-            # 2. Если url не дал кандидатов — fallback на (shipment_id) целиком
+            # 2. If url yielded no candidates, fall back to (shipment_id) alone
             if not candidates:
                 candidates = [it for it in items_by_ship.get(ship_id, [])
                               if it.id not in used_item_ids]
 
             item = None
             if candidates:
-                # 3. Среди кандидатов — точное совпадение по наименованию, иначе первый свободный
+                # 3. Among candidates, exact match by name, otherwise the first free one
                 if target_name:
                     for it in candidates:
                         if _norm_name(it.product_name) == target_name:
@@ -230,7 +230,7 @@ def record_corrections_upload(
             igor_norm = normalize_code(r.get("igor_code"))
             was_changed = (agent_norm != igor_norm) and bool(igor_norm)
 
-            # Supersede предыдущие правки этого item (Б.1.1)
+            # Supersede previous corrections of this item (B.1.1)
             session.query(Correction).filter(
                 Correction.item_id == item.id,
                 Correction.embedding_status.in_(["pending", "synced", "failed"])
@@ -239,7 +239,7 @@ def record_corrections_upload(
                 synchronize_session=False,
             )
 
-            # Денорм поля для RAG (Б.1)
+            # Denormalized fields for RAG (B.1)
             _phase3 = item.phase3_data if isinstance(item.phase3_data, dict) else {}
             _phase4 = item.phase4_data if isinstance(item.phase4_data, dict) else {}
             _phase45 = item.phase45_data if isinstance(item.phase45_data, dict) else {}
@@ -276,7 +276,7 @@ def record_corrections_upload(
 
         session.commit()
 
-        # Shadow observer: пересчитать репутацию групп (пишет только в group_reliability)
+        # Shadow observer: recompute group reputation (writes only to group_reliability)
         try:
             from group_reliability import recalculate_group_reliability
             n = recalculate_group_reliability()

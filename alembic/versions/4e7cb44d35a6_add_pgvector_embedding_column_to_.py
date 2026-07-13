@@ -20,17 +20,17 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    # 1. Включить расширение pgvector (no-op если уже включено)
+    # 1. Enable the pgvector extension (no-op if already enabled)
     op.execute("CREATE EXTENSION IF NOT EXISTS vector")
 
-    # 2. Добавить колонку embedding
+    # 2. Add the embedding column
     op.add_column(
         'corrections',
         sa.Column('embedding', Vector(1536), nullable=True),
     )
 
-    # 3. HNSW индекс для быстрого поиска cosine-distance
-    # Имя индекса короткое, чтобы не упереться в PG limit 63 символов
+    # 3. HNSW index for fast cosine-distance search
+    # Keep the index name short so it stays within PG's 63-character limit
     op.execute(
         "CREATE INDEX IF NOT EXISTS corrections_embedding_hnsw_idx "
         "ON corrections USING hnsw (embedding vector_cosine_ops)"
@@ -40,4 +40,4 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.execute("DROP INDEX IF EXISTS corrections_embedding_hnsw_idx")
     op.drop_column('corrections', 'embedding')
-    # CREATE EXTENSION НЕ откатываем — может использоваться другими таблицами в будущем
+    # We do NOT roll back CREATE EXTENSION — it may be used by other tables in the future

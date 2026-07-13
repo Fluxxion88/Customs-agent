@@ -1,12 +1,12 @@
 """TNVED code database: load, cache, validate."""
 
 import json
-import threading
 from datetime import datetime
 
 from config import TNVED_DB_PATH
 
-_local = threading.local()  # Per-thread storage: _local.db, _local.db_path
+_DB = None
+_DB_PATH = None
 
 ECOMMERCE_GROUPS = [
     "21", "33", "34", "42", "61", "62", "64", "65",
@@ -15,20 +15,22 @@ ECOMMERCE_GROUPS = [
 
 
 def set_db_path(path: str):
-    """Switch to a different code database for this thread. Resets the thread-local cache."""
-    if getattr(_local, "db_path", None) != path:
-        _local.db = None
-        _local.db_path = path
+    """Switch to a different code database, shared across all threads. Resets the cache."""
+    global _DB, _DB_PATH
+    if _DB_PATH != path:
+        _DB = None
+        _DB_PATH = path
 
 
 def _load():
-    if getattr(_local, "db", None) is not None:
-        return _local.db
-    path = getattr(_local, "db_path", None) or TNVED_DB_PATH
+    global _DB, _DB_PATH
+    if _DB is not None:
+        return _DB
+    path = _DB_PATH or TNVED_DB_PATH
     with open(path, "r", encoding="utf-8") as f:
-        _local.db = json.load(f)
-    _local.db_path = path
-    return _local.db
+        _DB = json.load(f)
+    _DB_PATH = path
+    return _DB
 
 
 def check_freshness():

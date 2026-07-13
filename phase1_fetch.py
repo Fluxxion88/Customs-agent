@@ -25,6 +25,7 @@ class SiteData:
     meta_description: Optional[str] = None  # og:description or meta description
     product_text: Optional[str] = None     # Cleaned text from product zone (max 4000 chars)
     url_status: str = "ok"                 # ok / blocked / not_found / timeout / no_url / product_removed
+    source_url: Optional[str] = None       # Actual source URL (e.g. from You.com search result)
 
     def get_material(self) -> Optional[str]:
         """Extract material from best available source (JSON-LD only)."""

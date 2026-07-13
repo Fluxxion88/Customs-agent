@@ -9,12 +9,12 @@ Triggers when (either):
 Uses Exa Deep Search ($12/1k) with structured output schema.
 Caches responses in `exa_cache` table for 30 days, keyed by SHA256(domain|brand|name).
 
-WIRING NOTE: This module is created in А.1 but NOT yet called from pipeline_runner.py.
-Integration happens in А.2 (replaces both google_search.py blocks).
+WIRING NOTE: This module is created in A.1 but NOT yet called from pipeline_runner.py.
+Integration happens in A.2 (replaces both google_search.py blocks).
 
-См. также:
-- pipeline_runner.py (А.2 — будет вызывать enrich_via_exa после Phase 1.5)
-- app.py (А.3 — endpoints /api/exa/stats, /api/exa/clear-expired)
+See also:
+- pipeline_runner.py (A.2 — will call enrich_via_exa after Phase 1.5)
+- app.py (A.3 — endpoints /api/exa/stats, /api/exa/clear-expired)
 """
 
 from __future__ import annotations

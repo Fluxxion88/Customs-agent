@@ -332,40 +332,6 @@ export function LeftPanel({
           ))}
         </div>
       </div>
-
-      {/* Divider */}
-      <div style={{ height: 1, background: '#1A2740', margin: '0 16px' }} />
-
-      {/* CONTROLS */}
-      <div className="p-4">
-        <p className="text-sm font-semibold tracking-wider mb-3" style={{ color: '#64748B' }}>
-          {t('controls_title')}
-        </p>
-        <div className="mb-3">
-          <p className="text-sm mb-2" style={{ color: '#64748B' }}>{t('controls_country')}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {topCountries.map(c => (
-              <div key={c.code} className="tooltip">
-                <button
-                  onClick={() => { if (c.supported) { setCurrentCountry(c.code); setCurrentCodeBase(c.base); } }}
-                  disabled={!c.supported}
-                  className="px-3 py-2 rounded text-base transition-colors"
-                  style={{
-                    background: currentCountry === c.code ? '#1A2740' : 'transparent',
-                    color: currentCountry === c.code ? '#E2E8F0' : c.supported ? '#94A3B8' : '#64748B',
-                    border: `1px solid ${currentCountry === c.code ? '#243044' : '#1A2740'}`,
-                    opacity: c.supported ? 1 : 0.5,
-                    cursor: c.supported ? 'pointer' : 'not-allowed',
-                  }}
-                >
-                  {c.flag} {c.code}
-                </button>
-                {!c.supported && <span className="tooltip-text">{t('country_coming_soon')}</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 """
-group_reliability.py — теневой наблюдатель репутации товарных групп.
+group_reliability.py — shadow observer of product-group reputation.
 
-Только ЧИТАЕТ corrections/items/runs и ПИШЕТ в group_reliability.
-НЕ влияет на agent_color, статусы, resolve, цвет в выдаче.
+Only READS corrections/items/runs and WRITES to group_reliability.
+Does NOT affect agent_color, statuses, resolve, or the color in the output.
 
-Вызывается автоматически после каждой загрузки корректировок Игоря.
+Called automatically after each upload of Igor's corrections.
 """
 import logging
 from sqlalchemy import text
@@ -16,19 +16,19 @@ from models import GroupReliability
 
 logger = logging.getLogger(__name__)
 
-SURVIVAL_THRESHOLD = 0.90   # ниже → 'hold' (если выборка достаточная)
-MIN_SAMPLE = 10              # меньше → 'trust' (недостаточно данных для вердикта)
+SURVIVAL_THRESHOLD = 0.90   # below → 'hold' (if the sample is sufficient)
+MIN_SAMPLE = 10              # fewer → 'trust' (not enough data for a verdict)
 
 
 def recalculate_group_reliability(session=None) -> int:
     """
-    Пересчитать репутацию всех товарных групп на основе corrections.
+    Recompute the reputation of all product groups based on corrections.
 
-    Считает только не-superseded corrections с agent_color='green'.
-    Группирует по (первые 4 цифры code_agent, code_base).
-    Делает upsert в group_reliability.
+    Counts only non-superseded corrections with agent_color='green'.
+    Groups by (first 4 digits of code_agent, code_base).
+    Upserts into group_reliability.
 
-    Возвращает количество обновлённых строк.
+    Returns the number of updated rows.
     """
     own_session = session is None
     if own_session:

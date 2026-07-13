@@ -1,23 +1,26 @@
+# secrets — НИКОГДА не пушим
+.env
+.env.*
+!.env.example
+
+# python
 __pycache__/
 *.pyc
+venv/
+.venv/
+
+# runtime / user data — не нужно в проде
 uploads/
 outputs/
-.env
-*.xlsx
-!examples/*.xlsx
-.DS_Store
-.env
-
-# Benchmark run outputs
-benchmark/runs/*
-!benchmark/runs/.gitkeep
-
-# Dataset A source files (customer data, not for repo)
-benchmark/datasets/dataset_A_real/source_files/*
-!benchmark/datasets/dataset_A_real/source_files/.gitkeep
-!benchmark/datasets/dataset_A_real/source_files/README.md
 corrections_uploads/
-outputs/originals/
 *.db
+*.sqlite
+
+# frontend build deps
+client/node_modules/
 node_modules/
-.gstack/
+
+# os / editor / logs
+.DS_Store
+.claude/
+*.log

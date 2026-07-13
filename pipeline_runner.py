@@ -23,7 +23,7 @@ from column_detector import (
     extract_row_dicts,
     extract_urls,
 )
-from config import BATCH_SIZE, CLASSIFY_PROMPT_PATH, CODES_DB_RU, CODES_DB_EU, PROMPT_RU, PROMPT_EU
+from config import BATCH_SIZE, CLASSIFY_PROMPT_PATH, CODES_DB_RU, CODES_DB_EU, CODES_DB_US, PROMPT_RU, PROMPT_EU, PROMPT_US
 from exa_enrichment import is_exa_enabled, enrich_via_exa
 from llm_client import LLMClient, XAIClient, AnthropicClient
 from phase1_fetch import run_phase1
@@ -102,24 +102,24 @@ def normalize_code(code) -> str:
 # Codes that end in these suffixes are "catch-all" in HS but are correct defaults
 # for specific product categories — do NOT downgrade these.
 KNOWN_GOOD_CATCHALL_CODES = {
-    "7117900000",  # бижутерия (всегда "прочие" по правилу заказчика)
-    "6505003000",  # кепки с козырьком
-    "6505009000",  # шапки без козырька
-    "9004109900",  # солнцезащитные очки
-    "4202229000",  # текстильные сумки
-    "3301299100",  # эфирные масла
-    "6115950000",  # носки
-    "6111209000",  # детский трикотаж
-    "6209200000",  # детская ткань
-    "6112419000",  # женские купальники
-    "3303001000",  # духи концентрированные (Extrait/Parfum) — ПРИОРИТЕТ-7
-    "3303009000",  # туалетная/парфюмерная вода (EDT/EDP/cologne/mist) — ПРИОРИТЕТ-7
-    "9503009909",  # игрушки прочие
-    "9615900000",  # аксессуары для волос
-    "4203300000",  # ремни поясные
-    "6404199000",  # обувь текстиль
-    "6403999800",  # обувь кожа
-    "6109100000",  # футболки хлопок
+    "7117900000",  # imitation jewelry (always "other" per customer rule)
+    "6505003000",  # peaked caps
+    "6505009000",  # hats without peak
+    "9004109900",  # sunglasses
+    "4202229000",  # textile bags
+    "3301299100",  # essential oils
+    "6115950000",  # socks
+    "6111209000",  # children's knitwear
+    "6209200000",  # children's woven garments
+    "6112419000",  # women's swimwear
+    "3303001000",  # concentrated perfume (Extrait/Parfum) — PRIORITY-7
+    "3303009000",  # eau de toilette/parfum (EDT/EDP/cologne/mist) — PRIORITY-7
+    "9503009909",  # toys, other
+    "9615900000",  # hair accessories
+    "4203300000",  # belts
+    "6404199000",  # footwear, textile
+    "6403999800",  # footwear, leather
+    "6109100000",  # T-shirts, cotton
 }
 
 # Substrings in reasoning that signal AI uncertainty — trigger yellow downgrade.
@@ -137,10 +137,10 @@ UNCERTAINTY_MARKERS = [
 ]
 
 
-# Если True — старое поведение: низкая уверенность ЛЮБОЙ модели (включая отвергнутую)
-# понижает зелёный в жёлтый. Если False — Этап 1 отключён; уверенность контролирует
-# только Этап 2 (strict green gate), который смотрит исключительно на согласившуюся пару.
-# Установи True для A/B-сравнения старого и нового поведения.
+# If True — old behavior: low confidence of ANY model (including the rejected one)
+# downgrades green to yellow. If False — Stage 1 is disabled; confidence is controlled
+# only by Stage 2 (strict green gate), which looks exclusively at the agreeing pair.
+# Set True for an A/B comparison of the old and new behavior.
 LOW_CONF_OVERRIDE_USES_ALL_MODELS = False
 
 
@@ -165,14 +165,14 @@ def _format_codes_list(codes: list[dict]) -> str:
 def _format_extracted_data(item: dict) -> str:
     """Format extracted product data block for LLM prompt. Skips null/empty fields."""
     fields = [
-        ("Состав", item.get("composition", "")),
-        ("Тип товара", item.get("product_type_extracted", "")),
-        ("Трикотаж/ткань", item.get("knit_or_woven", "")),
-        ("Пол", item.get("gender_extracted", "")),
-        ("Возрастная группа", item.get("age_group", "")),
-        ("Размер", item.get("size_hint", "")),
-        ("Материал верха (обувь)", item.get("upper_material", "")),
-        ("Особенности", item.get("key_features", "")),
+        ("Composition", item.get("composition", "")),
+        ("Product type", item.get("product_type_extracted", "")),
+        ("Knit/woven", item.get("knit_or_woven", "")),
+        ("Gender", item.get("gender_extracted", "")),
+        ("Age group", item.get("age_group", "")),
+        ("Size", item.get("size_hint", "")),
+        ("Upper material (footwear)", item.get("upper_material", "")),
+        ("Features", item.get("key_features", "")),
     ]
     lines = []
     for label, val in fields:
@@ -180,7 +180,7 @@ def _format_extracted_data(item: dict) -> str:
             lines.append(f"  {label}: {val}")
     if not lines:
         return ""
-    return "ДАННЫЕ ИЗВЛЕЧЁННЫЕ С САЙТА:\n" + "\n".join(lines)
+    return "DATA EXTRACTED FROM THE SITE:\n" + "\n".join(lines)
 
 
 def _format_items_for_arbiter(items: list[dict], max_site_len: int = 0) -> str:
@@ -412,8 +412,8 @@ def _apply_risk_filter(
 
 
 def green_pair_is_high(comment: str, classify_conf, verify_conf, arbiter_conf) -> bool:
-    """Strict green gate: согласившаяся на финальном коде пара моделей — обе 'high'?
-    Уверенность проигравшей модели игнорируется. True iff пара обе high."""
+    """Strict green gate: the model pair that agreed on the final code — are both 'high'?
+    The rejected model's confidence is ignored. True iff both members of the pair are high."""
     def _c(v):
         return str(v or "").strip().lower()
     cl, ve, ar = _c(classify_conf), _c(verify_conf), _c(arbiter_conf)
@@ -421,7 +421,7 @@ def green_pair_is_high(comment: str, classify_conf, verify_conf, arbiter_conf) -
         pair = (cl, ar)
     elif "Verifier + Decider" in comment:
         pair = (ve, ar)
-    else:  # "Classifier + Verifier" или fallback
+    else:  # "Classifier + Verifier" or fallback
         pair = (cl, ve)
     return pair[0] == "high" and pair[1] == "high"
 
@@ -435,7 +435,7 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
         mode: "fill" — codes were empty, fill from scratch (green/yellow only)
               "verify" — codes existed, compare and correct (green/red/yellow)
         cancel_check: optional callable that raises CancelledError if task was cancelled
-        code_base: "ru" for ТН ВЭД ЕАЭС, "eu" for EU Combined Nomenclature
+        code_base: "ru" for EAEU HS, "eu" for EU Combined Nomenclature, "us" for US HTS
     """
     t0 = time.time()
 
@@ -444,10 +444,14 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
         tnved_db.set_db_path(CODES_DB_EU)
         active_prompt_path = PROMPT_EU
         callback({"type": "log", "line": "🇪🇺 Code base: EU Combined Nomenclature (TARIC)"})
+    elif code_base == "us":
+        tnved_db.set_db_path(CODES_DB_US)
+        active_prompt_path = PROMPT_US
+        callback({"type": "log", "line": "🇺🇸 Code base: US HTS"})
     else:
         tnved_db.set_db_path(CODES_DB_RU)
         active_prompt_path = PROMPT_RU
-        callback({"type": "log", "line": "🇷🇺 Code base: EAEU HS (ТН ВЭД ЕАЭС)"})
+        callback({"type": "log", "line": "🇷🇺 Code base: EAEU HS"})
 
     # Set prompt path for Phase 3, Phase 4, and arbiter
     global _active_prompt_path
@@ -489,9 +493,16 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
 
     # --- Phase 1: Fetch URLs ---
     callback({"type": "log", "line": ""})
-    callback({"type": "log", "line": "🔍 Phase 1: Fetching product pages (Playwright)..."})
 
-    site_data = run_phase1(urls, cancel_check=cancel_check)
+    from config import WEB_PROVIDER
+    if WEB_PROVIDER == "youcom":
+        callback({"type": "log", "line": "🔍 Phase 1: Fetching via You.com search..."})
+        from web_youcom import fetch_all_youcom
+        queries = [(str(row_dicts[i].get("name_ru") or "") + " " + str(row_dicts[i].get("name_en") or "")).strip() for i in range(len(urls))]
+        site_data = fetch_all_youcom(queries, urls, cancel_check=cancel_check)
+    else:
+        callback({"type": "log", "line": "🔍 Phase 1: Fetching product pages (Playwright)..."})
+        site_data = run_phase1(urls, cancel_check=cancel_check)
     callback({"type": "log", "line": f"✅ Phase 1 complete — elapsed {round(time.time()-t0)}s"})
 
     ok_count = blocked_count = notfound_count = timeout_count = 0
@@ -939,15 +950,15 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
         all_verify[i]["arbiter_reasoning"] = arbiter.get("reasoning", "") if arbiter else ""
 
     # ── Confidence override ──
-    # LOW_CONF_OVERRIDE_USES_ALL_MODELS=True : старый режим — ANY модель low → CONFLICT
-    #   (включает проигравшую модель, может давать лишние жёлтые)
-    # LOW_CONF_OVERRIDE_USES_ALL_MODELS=False: новый режим — Этап 1 отключён;
-    #   Этап 2 (strict green gate) ниже — единственный гейт уверенности, и он уже
-    #   смотрит только на согласившуюся пару. Аннотация missing_data в reasoning
-    #   сохраняется, но не понижает цвет.
+    # LOW_CONF_OVERRIDE_USES_ALL_MODELS=True : old mode — ANY model low → CONFLICT
+    #   (includes the rejected model, may produce extra yellows)
+    # LOW_CONF_OVERRIDE_USES_ALL_MODELS=False: new mode — Stage 1 disabled;
+    #   Stage 2 (strict green gate) below is the only confidence gate, and it already
+    #   looks only at the agreeing pair. The missing_data annotation in reasoning
+    #   is preserved, but does not downgrade the color.
     confidence_forced = 0
-    # Индексы, у которых хотя бы одна модель = low (старый Этап 1 понизил бы их).
-    # Используется ниже для подсчёта gate_fix_kept после Этапа 2.
+    # Indices where at least one model = low (the old Stage 1 would have downgraded them).
+    # Used below to count gate_fix_kept after Stage 2.
     old_override_candidates: set[int] = set()
     for i in range(total):
         if all_verify[i].get("status") != "VERIFIED":
@@ -975,8 +986,8 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
         else:
             if any_low:
                 old_override_candidates.add(i)
-                # Сохраняем аннотацию missing_data в reasoning, но цвет НЕ понижаем —
-                # уверенность контролирует Этап 2 (strict green gate) через согласившуюся пару.
+                # Preserve the missing_data annotation in reasoning, but do NOT downgrade the color —
+                # confidence is controlled by Stage 2 (strict green gate) via the agreeing pair.
                 missing = all_classify[i].get("missing_data", "")
                 old_reasoning = all_classify[i].get("reasoning", "")
                 if missing:
@@ -985,10 +996,10 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
     if LOW_CONF_OVERRIDE_USES_ALL_MODELS and confidence_forced > 0:
         callback({"type": "log", "line": f"⚠️ {confidence_forced} items flagged due to low confidence"})
 
-    # ── Strict green gate: green ТОЛЬКО если согласившаяся пара обе "high" ──
-    # Бизнес-правило (Олег/Андрей, 2026-06): зелёные не перепроверяют, поэтому
-    # обе модели, сошедшиеся на финальном коде, должны быть high. Всё прочее → yellow.
-    # Уверенность проигравшей модели не считается. Метрика точности не меняется (она без учёта цвета).
+    # ── Strict green gate: green ONLY if the agreeing pair are both "high" ──
+    # Business rule (Oleg/Andrey, 2026-06): greens are not re-checked, so
+    # both models that converged on the final code must be high. Everything else → yellow.
+    # The rejected model's confidence does not count. The accuracy metric is unchanged (it ignores color).
     strict_gate_forced = 0
     for i in range(total):
         if all_verify[i].get("status") != "VERIFIED":
@@ -1005,9 +1016,9 @@ def run_pipeline_with_callbacks(input_path: str, output_path: str, callback, mod
             )
             strict_gate_forced += 1
     if strict_gate_forced > 0:
-        callback({"type": "log", "line": f"🟡 Strict green gate: {strict_gate_forced} VERIFIED → CONFLICT (пара не оба high)"})
+        callback({"type": "log", "line": f"🟡 Strict green gate: {strict_gate_forced} VERIFIED → CONFLICT (pair not both high)"})
 
-    # gate-fix лог: считаем после Этапа 2, чтобы не включать тех, кого Этап 2 сам понизил
+    # gate-fix log: count after Stage 2 so we don't include those that Stage 2 itself downgraded
     if not LOW_CONF_OVERRIDE_USES_ALL_MODELS and old_override_candidates:
         gate_fix_kept = sum(
             1 for i in old_override_candidates

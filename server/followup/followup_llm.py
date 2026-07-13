@@ -59,19 +59,19 @@ NEVER return a plain reply without action when the user is asking for a file edi
 ## IMPORTANT: Using column names from the file
 The session context above contains an "Output File Structure" section with EXACT column names.
 You MUST use those exact column names in params — never guess or invent column names.
-Example: if the file shows Col 3: "Код ТН ВЭД", use "column": "Код ТН ВЭД" in params.
+Example: if the file shows Col 3: "HTS Code", use "column": "HTS Code" in params.
 
 ## Finding rows by value (NOT by row number)
 When the user references a row by a cell value (like order number, tracking number, name, or any content)
-instead of a row number — e.g. "в строке 1601243-1 замени код" or "для заказа ABC-99 поставь код 1234":
+instead of a row number — e.g. "in row 1601243-1 change the code" or "for order ABC-99 set code 1234":
 - Look at the sample data in the "Output File Structure" section of the session context
 - Find which row contains that value
 - Use the ROW NUMBER (1-based) in params, NOT the value itself
-- Example: user says "в строке 1601243-1 замени код на 5757" → find that 1601243-1 is in row 4 → use "rows": [4]
+- Example: user says "in row 1601243-1 change the code to 5757" → find that 1601243-1 is in row 4 → use "rows": [4]
 - If you can find the row from the sample data, use it directly with set_code or set_cell
 - If the value is NOT visible in the sample (file may have more rows than shown), use bulk-edit-xlsx with
   operation=set_code (or set_cell) AND add "find_row_by": {{"column": "EXACT column name", "value": "the value"}}
-  Example: {{"operation": "set_code", "find_row_by": {{"column": "Номер отправления ИМ", "value": "1601243-1"}}, "value": "5757"}}
+  Example: {{"operation": "set_code", "find_row_by": {{"column": "Shipment No.", "value": "1601243-1"}}, "value": "5757"}}
 
 ## Skill Param Formats
 - change-code: {{"row": int (1-based), "new_code": "string"}}
@@ -84,10 +84,10 @@ instead of a row number — e.g. "в строке 1601243-1 замени код"
     {{"operation": "set_code", "rows": [1,3,7] or "all_flagged" or "all" or "range:1-5", "value": "6302310009"}}
   set_code by value search (when row number unknown — search by cell content):
     {{"operation": "set_code", "find_row_by": {{"column": "EXACT column name", "value": "1601243-1"}}, "value": "6302310009"}}
-  set_all_in_column — set EVERY row in a column to a value (USE THIS for "замени все X на Y" or "set all codes to N"):
+  set_all_in_column — set EVERY row in a column to a value (USE THIS for "replace all X with Y" or "set all codes to N"):
     {{"operation": "set_all_in_column", "column": "EXACT column name", "value": "new_value"}}
   set_cell (edit a specific cell):
-    {{"operation": "set_cell", "rows": [5], "column": "EXACT column name", "value": "Проверено вручную"}}
+    {{"operation": "set_cell", "rows": [5], "column": "EXACT column name", "value": "Checked manually"}}
   replace_in_column (find specific value and replace, ALWAYS generate plan first):
     {{"operation": "replace_in_column", "column": "EXACT column name", "find": "9403890000", "replace": "9403900009"}}
   delete_rows (ALWAYS generate plan first — destructive):
@@ -97,7 +97,7 @@ instead of a row number — e.g. "в строке 1601243-1 замени код"
   mark_flagged (bulk flag — executed immediately):
     {{"operation": "mark_flagged", "rows": [1,2,3] or "range:1-5"}}
 
-When user says "замени все ТН ВЭД коды на X" or "set all codes to X":
+When user says "replace all HTS codes with X" or "set all codes to X":
 → use bulk-edit-xlsx with operation=set_all_in_column and the EXACT code column name from the file.
 """
 

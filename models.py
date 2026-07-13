@@ -83,14 +83,14 @@ class Correction(Base):
     corrected_filename = Column(String(500))
     notes = Column(Text, nullable=True)
 
-    # --- Денормализованные поля для RAG/анализа (Б.1) ---
-    code_agent = Column(String(20), nullable=True)           # finalize agent_code в момент правки
-    item_name = Column(String(1000), nullable=True)           # денорм item.product_name
-    item_url = Column(String(2000), nullable=True)            # денорм item.site_url
+    # --- Denormalized fields for RAG/analysis (B.1) ---
+    code_agent = Column(String(20), nullable=True)           # finalize agent_code at the moment of correction
+    item_name = Column(String(1000), nullable=True)           # denorm item.product_name
+    item_url = Column(String(2000), nullable=True)            # denorm item.site_url
     cls_code = Column(String(20), nullable=True)              # phase3_data.code
     ver_code = Column(String(20), nullable=True)              # phase4_data.verify_code
-    dec_code = Column(String(20), nullable=True)              # phase45_data.code (если phase45_used)
-    agent_color = Column(String(20), nullable=True)           # денорм item.agent_color
+    dec_code = Column(String(20), nullable=True)              # phase45_data.code (if phase45_used)
+    agent_color = Column(String(20), nullable=True)           # denorm item.agent_color
     embedding_status = Column(String(20), nullable=False, default="pending", server_default="pending")
     embedding = Column(Vector(1536), nullable=True)
 
@@ -161,7 +161,7 @@ class GroupReliability(Base):
     __tablename__ = "group_reliability"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    position = Column(String(4), nullable=False)       # первые 4 цифры кода ТН ВЭД
+    position = Column(String(4), nullable=False)       # first 4 digits of the TN VED code
     code_base = Column(String(10), nullable=False)     # 'ru' / 'eu'
     green_total = Column(Integer, nullable=False, default=0, server_default="0")
     green_changed = Column(Integer, nullable=False, default=0, server_default="0")

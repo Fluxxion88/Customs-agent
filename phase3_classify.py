@@ -46,14 +46,14 @@ def _format_examples(examples: list[dict]) -> str:
 def _format_extracted_data(item: dict) -> str:
     """Format extracted product data block for LLM prompt. Skips null/empty fields."""
     fields = [
-        ("Состав", item.get("composition", "")),
-        ("Тип товара", item.get("product_type_extracted", "")),
-        ("Трикотаж/ткань", item.get("knit_or_woven", "")),
-        ("Пол", item.get("gender_extracted", "")),
-        ("Возрастная группа", item.get("age_group", "")),
-        ("Размер", item.get("size_hint", "")),
-        ("Материал верха (обувь)", item.get("upper_material", "")),
-        ("Особенности", item.get("key_features", "")),
+        ("Composition", item.get("composition", "")),
+        ("Product type", item.get("product_type_extracted", "")),
+        ("Knit/woven", item.get("knit_or_woven", "")),
+        ("Gender", item.get("gender_extracted", "")),
+        ("Age group", item.get("age_group", "")),
+        ("Size", item.get("size_hint", "")),
+        ("Upper material (footwear)", item.get("upper_material", "")),
+        ("Features", item.get("key_features", "")),
     ]
     lines = []
     for label, val in fields:
@@ -61,7 +61,7 @@ def _format_extracted_data(item: dict) -> str:
             lines.append(f"  {label}: {val}")
     if not lines:
         return ""
-    return "ДАННЫЕ ИЗВЛЕЧЁННЫЕ С САЙТА:\n" + "\n".join(lines)
+    return "DATA EXTRACTED FROM THE SITE:\n" + "\n".join(lines)
 
 
 def _format_items(items: list[dict], max_site_len: int = 0) -> str:
@@ -93,7 +93,7 @@ def _build_user_prompt(items: list[dict], system_prompt: str, rag_block: str = "
     """Build user prompt, truncating site_summary if combined size > MAX_PROMPT_CHARS.
 
     Args:
-        rag_block: optional RAG context block (Б.3) — prepended to user_prompt.
+        rag_block: optional RAG context block (B.3) — prepended to user_prompt.
     """
     user_prompt = _format_items(items)
     if rag_block:
@@ -143,7 +143,7 @@ def prepare_items(rows: list[dict], categories: list[list[str]], site_data: list
         if mat:
             item["site_material"] = mat
         elif "jeans" in str(row.get("brand", "")).lower():
-            item["site_material"] = "текстиль"
+            item["site_material"] = "textile"
 
         items.append(item)
     return items
@@ -240,7 +240,7 @@ def classify_batch(client: LLMClient, batch: dict, cancel_check=None, rag_block=
     system_prompt = system_prompt.replace("{examples}", examples_str)
     system_prompt = system_prompt.replace("{items}", "")
 
-    # RAG-блок: используем готовый (если передан), иначе строим сами (backward compat)
+    # RAG block: use the provided one (if passed), otherwise build it ourselves (backward compat)
     if rag_block is None:
         rag_block = ""
         try:
@@ -264,6 +264,10 @@ def classify_batch(client: LLMClient, batch: dict, cancel_check=None, rag_block=
     returned_indices = set()
     for res in batch_results:
         idx = res.get("idx")
+        try:
+            idx = int(idx) if idx is not None else None
+        except (ValueError, TypeError):
+            idx = None
         if idx is None:
             continue
         returned_indices.add(idx)
@@ -317,5 +321,5 @@ def _make_api_error(item: dict) -> dict:
         "name_ru": item.get("name_ru", ""),
         "confidence": "none",
         "status": "api_error",
-        "reasoning": "API недоступен, требуется ручная классификация",
+        "reasoning": "API unavailable, manual classification required",
     }

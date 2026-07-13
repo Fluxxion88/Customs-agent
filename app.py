@@ -44,7 +44,7 @@ def _stringify_code(val) -> str:
 # ── Upload ────────────────────────────────────────────────────────
 
 @app.post("/api/upload")
-async def upload_file(file: UploadFile = File(...), custom_filename: str = Form(""), code_base: str = Form("eu")):
+async def upload_file(file: UploadFile = File(...), custom_filename: str = Form(""), code_base: str = Form("us")):
     # Enforce 3-file limit
     if tm.active_count() >= MAX_TASKS:
         return JSONResponse(
@@ -94,7 +94,7 @@ async def upload_file(file: UploadFile = File(...), custom_filename: str = Form(
         sheet_count=sheet_count,
     )
 
-    if code_base not in ("ru", "eu"):
+    if code_base not in ("ru", "eu", "us"):
         code_base = "eu"
     task.code_base = code_base
 
@@ -156,8 +156,8 @@ async def upload_corrections(file: UploadFile = File(...)):
 
         wb = openpyxl.load_workbook(saved_path, data_only=True)
 
-        # Выбираем лист, где есть И "Номер отправления ИМ", И "Код ТН ВЭД".
-        # Игорь иногда прикладывает свою сводную таблицу первым листом — её надо пропустить.
+        # Pick the sheet that has BOTH an order-number column AND an HTS-code column.
+        # The declarant sometimes attaches a summary table as the first sheet — it must be skipped.
         ws = None
         fmt = None
         for candidate in wb.worksheets:
@@ -172,7 +172,7 @@ async def upload_corrections(file: UploadFile = File(...)):
             wb.close()
             raise HTTPException(
                 status_code=400,
-                detail="No sheet found with both 'Номер отправления ИМ' and 'Код ТН ВЭД' columns",
+                detail="No sheet found with both an order-number and an HTS-code column",
             )
 
         headers = [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
@@ -370,9 +370,9 @@ async def update_cell(item_id: int, update: CellUpdate):
                 igor_norm = normalize_code(val) if val else None
                 agent_norm = normalize_code(item.agent_code)
                 was_changed = bool(igor_norm) and (igor_norm != agent_norm)
-                # Диагностический лог правки кода (страховка от бага привязки строка↔товар).
-                # Если в логах массово появятся смены главы на нерелевантных товарах
-                # (напр. крем → код одежды) — значит правка садится не на тот item.
+                # Diagnostic log of a code edit (a safeguard against a row↔item binding bug).
+                # If the logs start showing mass chapter changes on irrelevant products
+                # (e.g. cream → apparel code) — it means the edit is landing on the wrong item.
                 _chap_old = (agent_norm or "")[:2]
                 _chap_new = (igor_norm or "")[:2]
                 _chap_flag = " ⚠CHAPTER-CHANGE" if (_chap_old and _chap_new and _chap_old != _chap_new) else ""
@@ -383,7 +383,7 @@ async def update_cell(item_id: int, update: CellUpdate):
                     f"{_chap_flag}",
                     flush=True,
                 )
-                # Supersede предыдущие правки этого item — чтобы в RAG попадал только последний код (Б.1.1)
+                # Supersede previous edits of this item — so only the latest code reaches RAG (B.1.1)
                 s.query(_Correction).filter(
                     _Correction.item_id == item.id,
                     _Correction.embedding_status.in_(["pending", "synced", "failed"])
@@ -392,7 +392,7 @@ async def update_cell(item_id: int, update: CellUpdate):
                     synchronize_session=False,
                 )
 
-                # Денорм поля для RAG (Б.1)
+                # Denormalized fields for RAG (B.1)
                 _phase3 = item.phase3_data if isinstance(item.phase3_data, dict) else {}
                 _phase4 = item.phase4_data if isinstance(item.phase4_data, dict) else {}
                 _phase45 = item.phase45_data if isinstance(item.phase45_data, dict) else {}
@@ -468,7 +468,7 @@ async def update_review(item_id: int, update: ReviewUpdate):
 
 @app.post("/api/items/{item_id}/reset-code")
 async def reset_code(item_id: int):
-    """Reset the ТН ВЭД code cell back to agent_code."""
+    """Reset the HTS code cell back to agent_code."""
     try:
         with _SessionLocal() as s:
             item = s.get(_Item, item_id)
@@ -490,7 +490,7 @@ async def reset_code(item_id: int):
             flag_modified(item, "raw_data")
             item.last_edited_at = _dt.now()
 
-            # Supersede предыдущие правки этого item (Б.1.1)
+            # Supersede previous edits of this item (B.1.1)
             s.query(_Correction).filter(
                 _Correction.item_id == item.id,
                 _Correction.embedding_status.in_(["pending", "synced", "failed"])
@@ -499,7 +499,7 @@ async def reset_code(item_id: int):
                 synchronize_session=False,
             )
 
-            # Денорм поля для RAG (Б.1)
+            # Denormalized fields for RAG (B.1)
             _phase3 = item.phase3_data if isinstance(item.phase3_data, dict) else {}
             _phase4 = item.phase4_data if isinstance(item.phase4_data, dict) else {}
             _phase45 = item.phase45_data if isinstance(item.phase45_data, dict) else {}
@@ -536,14 +536,14 @@ async def reset_code(item_id: int):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# ─── RAG endpoints (Б.2) ──────────────────────────────────────────────
+# ─── RAG endpoints (B.2) ──────────────────────────────────────────────
 from fastapi import Depends as _Depends  # noqa: E402 — needed here for RAG auth
 from auth import require_admin  # noqa: E402
 
 
 @app.get("/api/rag/status")
 async def rag_status(_user: str = _Depends(require_admin)):
-    """Вернуть счётчики по embedding_status в corrections (admin-only).
+    """Return counts by embedding_status in corrections (admin-only).
 
     Returns:
         {total, pending, synced, superseded, failed, skipped}
@@ -562,11 +562,11 @@ async def rag_sync(
     limit: int | None = None,
     _user: str = _Depends(require_admin),
 ):
-    """Посчитать embeddings для всех corrections с embedding_status='pending'.
+    """Compute embeddings for all corrections with embedding_status='pending'.
 
     Query params:
-        batch_size: размер OpenAI батча (по умолчанию 100, макс 2048)
-        limit: общий лимит правок к обработке (по умолчанию все)
+        batch_size: OpenAI batch size (default 100, max 2048)
+        limit: total limit of edits to process (default all)
 
     Returns:
         {processed, succeeded, failed, skipped}
@@ -582,13 +582,13 @@ async def rag_sync(
             result = embed_pending(s, batch_size=batch_size, limit=limit)
             return result
     except RuntimeError as e:
-        # OPENAI_API_KEY не задан
+        # OPENAI_API_KEY not set
         raise HTTPException(status_code=503, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"RAG sync failed: {e}")
 
 
-# ─── Exa endpoints (А.3) ──────────────────────────────────────────────
+# ─── Exa endpoints (A.3) ──────────────────────────────────────────────
 
 
 @app.get("/api/exa/stats")
@@ -1301,13 +1301,13 @@ def _load_agent_identity() -> str:
 
 
 SKILL_MANIFEST = """
-- change-code: Change HS code for a specific row. Triggers: "измени код", "change code", "поменяй код"
-- mark-verified: Mark rows as verified (green). Triggers: "подтверди", "mark verified", "mark green", "сделай зелёным"
-- mark-flagged: Mark rows as flagged (yellow). Triggers: "пометь", "mark flagged", "mark yellow", "сделай жёлтым"
+- change-code: Change HS code for a specific row. Triggers: "change code", "update code", "set code"
+- mark-verified: Mark rows as verified (green). Triggers: "confirm", "mark verified", "mark green", "make green"
+- mark-flagged: Mark rows as flagged (yellow). Triggers: "flag", "mark flagged", "mark yellow", "make yellow"
 - edit-cell: Change any cell value by row number and column name
 - rerun-with-changes: Rerun the full pipeline with different parameters (ALWAYS generate plan first)
 - replace-text: Find and replace text across the file
-- bulk-edit-xlsx: Universal xlsx editor — set_code for rows, set_all_in_column (overwrite every cell in a column), set_cell, replace_in_column, delete_rows, mark_verified, mark_flagged. Use set_all_in_column when user says "замени все X на Y" or "set all codes to N". Triggers: "измени код строки", "измени строку", "удали строку", "замени все", "подтверди все жёлтые", "пометь жёлтым", "массовая замена", "bulk edit", "delete row", "replace all"
+- bulk-edit-xlsx: Universal xlsx editor — set_code for rows, set_all_in_column (overwrite every cell in a column), set_cell, replace_in_column, delete_rows, mark_verified, mark_flagged. Use set_all_in_column when user says "replace all X with Y" or "set all codes to N". Triggers: "change row code", "edit row", "delete row", "replace all", "confirm all yellow", "mark yellow", "bulk replace", "bulk edit", "delete row", "replace all"
 """
 
 
@@ -1724,7 +1724,7 @@ async def analytics_corrections(
     search: str | None = None,
     _user: str = _Depends(require_admin),
 ):
-    """List corrections with filters and pagination (admin-only, Б.4).
+    """List corrections with filters and pagination (admin-only, B.4).
 
     Query params:
         limit: 1..100 (default 20)
@@ -1924,34 +1924,34 @@ async def generate_analytics_report(_user: str = _Depends(require_admin)):
         from openai import OpenAI as _OpenAI
         oai_client = _OpenAI(api_key=api_key)
 
-        system_prompt = """Ты эксперт по таможенной классификации ТН ВЭД ЕАЭС. Анализируешь правки которые декларант (Игорь) делает после работы AI-классификатора. Твоя задача:
+        system_prompt = """You are an expert in US HTS customs classification. You analyze the edits that the declarant makes after the AI classifier runs. Your task:
 
-1. Найти системные паттерны в правках (где AI ошибается одинаковым образом)
-2. Понять ПОЧЕМУ Игорь правит — какой признак товара AI пропустил
-3. Сформулировать конкретные правила для добавления в промпт классификатора
+1. Find systematic patterns in the edits (where the AI makes the same kind of mistake)
+2. Understand WHY the declarant edits — which product attribute the AI missed
+3. Formulate concrete rules to add to the classifier prompt
 
-Формат ответа — Markdown:
+Response format — Markdown:
 
-## Главные паттерны
-Топ-5 паттернов в формате:
-### Паттерн N: <короткое описание>
-- **Изменение:** `<agent_code>` → `<igor_code>` (X случаев)
-- **Что AI пропустил:** ...
-- **Предлагаемое правило для промпта:**
-  > <текст правила, готовый для копипасты в classify.txt>
-- **Вопросы Игорю для подтверждения:** ...
+## Main patterns
+Top 5 patterns in the format:
+### Pattern N: <short description>
+- **Change:** `<agent_code>` → `<igor_code>` (X cases)
+- **What the AI missed:** ...
+- **Proposed rule for the prompt:**
+  > <rule text, ready to paste into classify.txt>
+- **Questions for the declarant to confirm:** ...
 
-## Аномалии и одиночки
-Кратко: что не паттерн, но интересно
+## Anomalies and one-offs
+Briefly: what is not a pattern but is interesting
 
-## Рекомендации
-3-5 конкретных шагов что улучшить в системе"""
+## Recommendations
+3-5 concrete steps to improve the system"""
 
-        user_prompt = f"""Вот собранные правки от Игоря (всего {len(corrections)} правок, версии промпта: {', '.join(covered_versions)}):
+        user_prompt = f"""Here are the collected edits from the declarant (total {len(corrections)} edits, prompt versions: {', '.join(covered_versions)}):
 
 {patterns_str}
 
-Проанализируй и выдай Markdown-отчёт по описанному формату."""
+Analyze and produce a Markdown report in the described format."""
 
         completion = oai_client.chat.completions.create(
             model="gpt-5.5",

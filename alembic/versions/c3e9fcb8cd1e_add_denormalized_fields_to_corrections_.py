@@ -19,7 +19,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    # 1. Добавляем колонки
+    # 1. Add the columns
     op.add_column('corrections', sa.Column('code_agent', sa.String(20), nullable=True))
     op.add_column('corrections', sa.Column('item_name', sa.String(1000), nullable=True))
     op.add_column('corrections', sa.Column('item_url', sa.String(2000), nullable=True))
@@ -34,7 +34,7 @@ def upgrade() -> None:
         server_default='pending',
     ))
 
-    # 2. Backfill для существующих записей через JOIN с items
+    # 2. Backfill existing records via a JOIN with items
     op.execute("""
         UPDATE corrections c
         SET

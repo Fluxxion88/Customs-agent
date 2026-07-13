@@ -1,12 +1,12 @@
-"""RAG embeddings module — батч-расчёт embeddings для corrections.
+"""RAG embeddings module — batch computation of embeddings for corrections.
 
-Использует OpenAI text-embedding-3-small (1536-мерные векторы).
-Конкретно: для каждой записи corrections с embedding_status='pending'
-и непустым item_name — считает embedding по полю item_name и сохраняет
-в БД с embedding_status='synced'. При ошибке OpenAI/network — пометит 'failed'.
+Uses OpenAI text-embedding-3-small (1536-dimensional vectors).
+Specifically: for each corrections record with embedding_status='pending'
+and a non-empty item_name — it computes an embedding of the item_name field and stores it
+in the DB with embedding_status='synced'. On an OpenAI/network error — it marks 'failed'.
 
-См. также:
-- pipeline_runner.py (Б.3 будет использовать эти embeddings для retrieval)
+See also:
+- pipeline_runner.py (B.3 will use these embeddings for retrieval)
 - app.py endpoints /api/rag/sync, /api/rag/status
 """
 
@@ -29,7 +29,7 @@ DEFAULT_BATCH_SIZE = 100
 
 
 def _get_client() -> OpenAI:
-    """Lazy-инициализация OpenAI клиента. Падает с понятным сообщением если ключа нет."""
+    """Lazy initialization of the OpenAI client. Fails with a clear message if the key is missing."""
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not set — RAG sync cannot proceed")
@@ -37,7 +37,7 @@ def _get_client() -> OpenAI:
 
 
 def _normalize_text(text: str | None) -> str:
-    """Привести item_name к виду пригодному для embedding. Триммим, обрезаем по 2000 chars (OpenAI лимит — 8192 токена, мы кладём с запасом)."""
+    """Normalize item_name into a form suitable for embedding. Trim, truncate to 2000 chars (OpenAI limit is 8192 tokens, we leave a margin)."""
     if not text:
         return ""
     return text.strip()[:2000]
@@ -48,12 +48,12 @@ def embed_pending(
     batch_size: int = DEFAULT_BATCH_SIZE,
     limit: int | None = None,
 ) -> dict[str, int]:
-    """Посчитать embeddings для всех corrections с embedding_status='pending'.
+    """Compute embeddings for all corrections with embedding_status='pending'.
 
     Args:
         session: SQLAlchemy session
-        batch_size: размер батча для OpenAI (макс 100, лимит API 2048)
-        limit: общий лимит правок к обработке (None = всё)
+        batch_size: OpenAI batch size (max 100, API limit 2048)
+        limit: total limit of edits to process (None = all)
 
     Returns:
         dict: {processed, succeeded, failed, skipped}
@@ -76,7 +76,7 @@ def embed_pending(
 
     client = _get_client()
 
-    # Батчи по batch_size
+    # Batches of batch_size
     for batch_start in range(0, len(pending), batch_size):
         batch = pending[batch_start : batch_start + batch_size]
         texts = []
@@ -101,7 +101,7 @@ def embed_pending(
                 input=texts,
             )
         except Exception as e:
-            # При ошибке всего батча — помечаем все валидные строки этого батча как failed
+            # On a whole-batch error — mark all valid rows of this batch as failed
             logger.exception("OpenAI embeddings call failed for batch starting at %d: %s", batch_start, e)
             for row in valid_rows:
                 row.embedding_status = "failed"
@@ -110,7 +110,7 @@ def embed_pending(
             session.commit()
             continue
 
-        # Распределяем результаты обратно
+        # Distribute the results back
         if len(response.data) != len(valid_rows):
             logger.error("OpenAI returned %d embeddings for %d inputs — mismatch, marking batch as failed",
                          len(response.data), len(valid_rows))
@@ -133,7 +133,7 @@ def embed_pending(
 
 
 def status_counts(session: Session) -> dict[str, int]:
-    """Вернуть счётчики по embedding_status. Для GET /api/rag/status."""
+    """Return counts by embedding_status. For GET /api/rag/status."""
     from sqlalchemy import func
 
     rows = (
@@ -149,7 +149,7 @@ def status_counts(session: Session) -> dict[str, int]:
     return counts
 
 
-# ─── RAG retrieval (Б.3) ──────────────────────────────────────────────
+# ─── RAG retrieval (B.3) ──────────────────────────────────────────────
 
 
 DEFAULT_RAG_K = 3
@@ -157,14 +157,14 @@ DEFAULT_RAG_MAX_DISTANCE = 0.4
 
 
 def is_rag_enabled() -> bool:
-    """Feature flag для RAG-подмешивания. Default: false (безопасный rollout)."""
+    """Feature flag for RAG blending. Default: false (safe rollout)."""
     return os.environ.get("RAG_ENABLED", "false").lower() in ("true", "1", "yes")
 
 
 def _build_query_text(item: dict) -> str:
-    """Собрать query-текст для embedding из item dict (Phase 3/4 формат).
+    """Build the query text for embedding from the item dict (Phase 3/4 format).
 
-    Использует те же поля, что и item_name в corrections (Б.1), для семантической симметрии.
+    Uses the same fields as item_name in corrections (B.1), for semantic symmetry.
     """
     parts = []
     for key in ("type", "brand", "name_ru"):
@@ -172,7 +172,7 @@ def _build_query_text(item: dict) -> str:
         if val:
             parts.append(str(val).strip())
     text = " ".join(parts).strip()
-    # Fallback на name_en если name_ru пустой
+    # Fall back to name_en if name_ru is empty
     if not text:
         parts = []
         for key in ("type", "brand", "name_en"):
@@ -184,10 +184,10 @@ def _build_query_text(item: dict) -> str:
 
 
 def embed_queries(texts: list[str]) -> list[list[float] | None]:
-    """Batch embedding для retrieval-запросов. Один OpenAI call для всех queries.
+    """Batch embedding for retrieval queries. One OpenAI call for all queries.
 
     Returns:
-        list parallel to texts; None если embedding не удалось получить (общая ошибка → все None).
+        list parallel to texts; None if the embedding could not be obtained (a general error → all None).
     """
     valid_indices = [i for i, t in enumerate(texts) if t and t.strip()]
     if not valid_indices:
@@ -222,28 +222,28 @@ def find_neighbors_for_embedding(
     k: int = DEFAULT_RAG_K,
     max_distance: float = DEFAULT_RAG_MAX_DISTANCE,
 ) -> list[dict]:
-    """Найти top-k правок Игоря, наиболее близких по cosine distance к query_embedding.
+    """Find the top-k expert edits closest by cosine distance to query_embedding.
 
-    Фильтры:
-        - embedding_status = 'synced' (есть вектор, не superseded)
-        - was_changed = true (реальная правка, не клик/reset)
+    Filters:
+        - embedding_status = 'synced' (has a vector, not superseded)
+        - was_changed = true (a real edit, not a click/reset)
         - igor_code IS NOT NULL
         - cosine_distance < max_distance
 
     Returns:
-        list of dicts: [{item_name, igor_code, material, distance}], отсортирован по distance asc.
-        material добирается LEFT JOIN на items по item_id (phase3_data->>'material');
-        безопасен к NULL (нет item_id / нет phase3_data / нет ключа → "").
+        list of dicts: [{item_name, igor_code, material, distance}], sorted by distance asc.
+        material is pulled via a LEFT JOIN on items by item_id (phase3_data->>'material');
+        NULL-safe (no item_id / no phase3_data / no key → "").
     """
     if not query_embedding:
         return []
 
     from sqlalchemy import text as _sql_text
 
-    # pgvector cosine distance оператор: <=>
-    # Возвращает значения 0..2 (0=одинаковые, 2=противоположные)
-    # LEFT JOIN на items — только для отображения материала соседа (чтение, без миграций).
-    # Фильтры/ORDER BY/LIMIT не меняются.
+    # pgvector cosine distance operator: <=>
+    # Returns values 0..2 (0=identical, 2=opposite)
+    # LEFT JOIN on items — only to display the neighbor's material (read-only, no migrations).
+    # Filters/ORDER BY/LIMIT are unchanged.
     sql = _sql_text("""
         SELECT
             c.item_name AS item_name,
@@ -261,7 +261,7 @@ def find_neighbors_for_embedding(
         LIMIT :k
     """)
 
-    # pgvector ожидает строку формата '[0.1,0.2,...]'
+    # pgvector expects a string of the form '[0.1,0.2,...]'
     qemb_str = "[" + ",".join(repr(float(x)) for x in query_embedding) + "]"
 
     rows = session.execute(
@@ -285,18 +285,18 @@ def build_rag_context_for_items(
     k: int = DEFAULT_RAG_K,
     max_distance: float = DEFAULT_RAG_MAX_DISTANCE,
 ) -> str:
-    """Построить RAG-блок для подмешивания в user_prompt.
+    """Build the RAG block to blend into the user_prompt.
 
-    Делает один batch embedding call для всех items, потом для каждого item ищет соседей в БД.
-    Если ни для одного item не найдено соседей — возвращает "".
+    Makes one batch embedding call for all items, then for each item searches for neighbors in the DB.
+    If no neighbors are found for any item — returns "".
 
     Returns:
-        Форматированный текстовый блок (или "" если нет соседей / RAG отключён / ошибка).
+        A formatted text block (or "" if there are no neighbors / RAG is disabled / an error).
     """
     if not items:
         return ""
 
-    # 1. Подготовка query-текстов
+    # 1. Prepare query texts
     queries = [_build_query_text(item) for item in items]
 
     # 2. Batch embedding
@@ -305,7 +305,7 @@ def build_rag_context_for_items(
         print("[RAG] all query embeddings failed — skipping RAG for this batch")
         return ""
 
-    # 3. Поиск соседей для каждого item в одной сессии
+    # 3. Search for neighbors for each item in a single session
     from database import SessionLocal
 
     blocks = []
@@ -322,12 +322,12 @@ def build_rag_context_for_items(
                 distances_str = ", ".join(f"{n['distance']:.2f}" for n in neighbors)
                 print(f"[RAG] idx={idx}: {len(neighbors)} neighbors (dist: {distances_str})")
                 query_text_short = queries[i][:80]
-                lines = [f"  Для idx={idx} (\"{query_text_short}\"):"]
+                lines = [f"  For idx={idx} (\"{query_text_short}\"):"]
                 for n in neighbors:
                     name_short = n["item_name"][:80] if n["item_name"] else "(no name)"
                     material = n.get("material", "")
                     if material:
-                        lines.append(f'    • "{name_short}" (материал: {material}) → {n["igor_code"]}')
+                        lines.append(f'    • "{name_short}" (material: {material}) → {n["igor_code"]}')
                     else:
                         lines.append(f'    • "{name_short}" → {n["igor_code"]}')
                 blocks.append("\n".join(lines))
@@ -338,15 +338,15 @@ def build_rag_context_for_items(
         return ""
 
     header = (
-        "ОПЫТ ЭКСПЕРТА — фактические правки эксперта (заказчика) на похожих по НАЗВАНИЮ товарах.\n"
-        "Это СПРАВОЧНАЯ подсказка, а не команда. Соседи подобраны ТОЛЬКО по названию товара, "
-        "поэтому материал, способ изготовления (трикотаж/тканое) и пол у них могут отличаться от "
-        "текущего товара — прежде чем брать код соседа, убедись, что товар сопоставим именно по "
-        "этим признакам.\n"
-        "Если явные признаки текущего товара (материал, трикотаж/тканое, пол, состав) противоречат "
-        "коду соседа — следуй признакам товара, а НЕ коду соседа.\n"
-        "Совпадение по названию само по себе НЕ является основанием для confidence=high. Если код "
-        "выбран в основном из-за похожего соседа, а не из атрибутов самого товара — ставь confidence "
-        "не выше medium.\n\n"
+        "EXPERT EXPERIENCE — actual edits made by the expert (customer) on products with a similar NAME.\n"
+        "This is a REFERENCE hint, not a command. Neighbors are selected ONLY by product name, "
+        "so their material, construction method (knit/woven) and gender may differ from the "
+        "current product — before adopting a neighbor's code, make sure the product is comparable on "
+        "exactly these attributes.\n"
+        "If clear attributes of the current product (material, knit/woven, gender, composition) contradict "
+        "the neighbor's code — follow the product's attributes, NOT the neighbor's code.\n"
+        "A name match by itself is NOT grounds for confidence=high. If the code "
+        "was chosen mainly because of a similar neighbor rather than from the product's own attributes — set confidence "
+        "no higher than medium.\n\n"
     )
     return header + "\n\n".join(blocks)

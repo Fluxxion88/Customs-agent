@@ -8,7 +8,7 @@ import json
 from config import BATCH_SIZE
 from llm_client import LLMClient
 
-PHASE2_SYSTEM_PROMPT = """You are a customs classification expert. For each product, determine the top 5 most likely 2-digit HS chapter codes (ТН ВЭД ЕАЭС).
+PHASE2_SYSTEM_PROMPT = """You are a customs classification expert. For each product, determine the top 5 most likely 2-digit HS chapter codes (US HTS).
 
 Available chapters for consumer goods:
 21 - food supplements, 33 - perfumery/cosmetics, 34 - soap/wax, 39 - plastics, 42 - leather goods/bags,

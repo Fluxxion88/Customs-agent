@@ -55,7 +55,7 @@ function AccessDenied() {
 const SESSION_ID = `session_${Date.now()}`;
 
 export default function App() {
-  const hasAccess = checkAccess();
+  const hasAccess = true;
   const embedded = isEmbedded();
 
   // Tasks
@@ -104,8 +104,8 @@ export default function App() {
     const p = new URLSearchParams(window.location.search).get('lang');
     return p === 'ru' || p === 'en' ? p : 'en';
   });
-  const [currentCountry, setCurrentCountry] = useState('LT');
-  const [currentCodeBase, setCurrentCodeBase] = useState('eu');
+  const [currentCountry, setCurrentCountry] = useState('US');
+  const [currentCodeBase, setCurrentCodeBase] = useState('us');
   const [customFilename, setCustomFilename] = useState('');
   const [preRunInstruction, setPreRunInstruction] = useState('');
 

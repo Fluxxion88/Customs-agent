@@ -12,12 +12,24 @@ PORT = int(os.environ.get("PORT", 8000))
 XAI_API_KEY = os.environ.get("XAI_API_KEY", "")
 XAI_BASE_URL = "https://api.x.ai/v1"
 
+# Nebius Token Factory — OpenAI-compatible, powers Classifier (Phase 2+3) and Verifier (Phase 4)
+NEBIUS_API_KEY = os.environ.get("NEBIUS_API_KEY", "")
+NEBIUS_BASE_URL = os.environ.get("NEBIUS_BASE_URL", "https://api.tokenfactory.nebius.com/v1/")
+NEBIUS_CLASSIFY_MODEL = os.environ.get("NEBIUS_CLASSIFY_MODEL", "Qwen/Qwen3-235B-A22B-Instruct-2507")
+NEBIUS_VERIFY_MODEL = os.environ.get("NEBIUS_VERIFY_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
+
 # Anthropic API — Phase 4.5 arbiter
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
 # Exa.ai — Phase 1.6 enrichment (fallback when Playwright + Phase 1.5 left key fields empty)
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "")
 EXA_ENABLED = os.environ.get("EXA_ENABLED", "false").lower() in ("true", "1", "yes")
+
+# Web step provider — "youcom" (You.com Search API) or "playwright" (fallback)
+WEB_PROVIDER = os.environ.get("WEB_PROVIDER", "youcom")
+YDC_API_KEY = os.environ.get("YDC_API_KEY", "")
+YDC_SEARCH_URL = os.environ.get("YDC_SEARCH_URL", "https://api.ydc-index.io/v1/search")
+YDC_COUNT = int(os.environ.get("YDC_COUNT", "5"))
 
 # LLM tier: "pro" = powerful models, "mini" = cheap models (default)
 LLM_TIER = os.environ.get("LLM_TIER", "mini")
@@ -59,34 +71,36 @@ CLASSIFICATION_EXAMPLES_PATH = os.path.join(EXAMPLES_DIR, "classification_exampl
 
 CLASSIFY_PROMPT_PATH = os.path.join(PROMPTS_DIR, "classify.txt")
 
-# Code base variants (RU = ТН ВЭД ЕАЭС, EU = EU Combined Nomenclature)
+# Code base variants (RU = EAEU HS, EU = EU Combined Nomenclature, US = US HTS)
 CODES_DB_RU = os.path.join(DATA_DIR, "tnved_active.json")
 CODES_DB_EU = os.path.join(DATA_DIR, "tnved_active_eu.json")
+CODES_DB_US = os.path.join(DATA_DIR, "hts_us.json")
 PROMPT_RU = os.path.join(PROMPTS_DIR, "classify.txt")
 PROMPT_EU = os.path.join(PROMPTS_DIR, "classify_eu.txt")
+PROMPT_US = os.path.join(PROMPTS_DIR, "classify_us.txt")
 
 CONFLICT_FILL_COLOR = "FFCCCC"
 
 MATERIAL_KEYWORDS = {
-    "faux leather": "искусственная кожа",
-    "vegan leather": "искусственная кожа",
-    "eco leather": "искусственная кожа",
-    "pu leather": "искусственная кожа",
-    "genuine leather": "натуральная кожа",
-    "real leather": "натуральная кожа",
-    "100% leather": "натуральная кожа",
-    "leather": "кожа",
-    "fabric": "текстиль",
-    "textile": "текстиль",
-    "cotton": "хлопок",
-    "wool": "шерсть",
-    "merino wool": "шерсть",
-    "merino": "шерсть",
-    "silk": "шёлк",
-    "polyester": "полиэстер",
-    "synthetic": "синтетика",
-    "nylon": "нейлон",
-    "canvas": "текстиль",
-    "suede": "замша",
-    "cashmere": "кашемир",
+    "faux leather": "artificial leather",
+    "vegan leather": "artificial leather",
+    "eco leather": "artificial leather",
+    "pu leather": "artificial leather",
+    "genuine leather": "genuine leather",
+    "real leather": "genuine leather",
+    "100% leather": "genuine leather",
+    "leather": "leather",
+    "fabric": "textile",
+    "textile": "textile",
+    "cotton": "cotton",
+    "wool": "wool",
+    "merino wool": "wool",
+    "merino": "wool",
+    "silk": "silk",
+    "polyester": "polyester",
+    "synthetic": "synthetic",
+    "nylon": "nylon",
+    "canvas": "textile",
+    "suede": "suede",
+    "cashmere": "cashmere",
 }

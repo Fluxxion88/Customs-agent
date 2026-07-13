@@ -77,7 +77,7 @@ _MATCH_RULES: list[tuple[str, list[str], int]] = [
         "ссылка на товар", "url товара", "ссылка", "url",
     ], 10),
     (FIELD_TNVED_CODE, [
-        "код тн вэд", "тн вэд", "код тнвэд", "тнвэд", "tnved", "hs code",
+        "код тн вэд", "тн вэд", "код тнвэд", "тнвэд", "tnved", "hts_code", "hts code", "hts", "hs code",
     ], 10),
 
     # Person fields
@@ -172,6 +172,7 @@ _MATCH_RULES: list[tuple[str, list[str], int]] = [
     # Combined product name (ethalon format — already has ru+en)
     (FIELD_PRODUCT_NAME, [
         "наименование товара",
+        "product_name", "product name", "item name", "item_name", "product title",
     ], 50),  # low priority: only matches if name_ru/name_en didn't claim it
 ]
 

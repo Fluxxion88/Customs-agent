@@ -73,7 +73,7 @@ export interface ResultRow {
 export const COUNTRIES = [
   { code: 'LT', flag: '🇱🇹', name: 'Lithuania', base: 'eu', supported: true },
   { code: 'RU', flag: '🇷🇺', name: 'Russia', base: 'ru', supported: true },
-  { code: 'US', flag: '🇺🇸', name: 'USA', base: 'eu', supported: false },
+  { code: 'US', flag: '🇺🇸', name: 'USA', base: 'us', supported: true },
   { code: 'CN', flag: '🇨🇳', name: 'China', base: 'eu', supported: false },
   { code: 'ES', flag: '🇪🇸', name: 'Spain', base: 'eu', supported: false },
   { code: 'IT', flag: '🇮🇹', name: 'Italy', base: 'eu', supported: false },
@@ -120,6 +120,14 @@ export const KB_FILES_RU = [
   { name: 'classification_examples.json', desc: 'Examples', size: '' },
 ];
 
+export const KB_FILES_US = [
+  { name: 'hts_us.json', desc: 'US Harmonized Tariff Schedule', size: '22 codes' },
+  { name: 'classify_us.txt', desc: 'Classification prompt (US)', size: '' },
+  { name: 'classification_examples.json', desc: 'Examples', size: '' },
+];
+
 export function getKBFiles(codeBase: string) {
-  return codeBase === 'ru' ? KB_FILES_RU : KB_FILES_EU;
+  if (codeBase === 'ru') return KB_FILES_RU;
+  if (codeBase === 'us') return KB_FILES_US;
+  return KB_FILES_EU;
 }

@@ -30,7 +30,7 @@ def normalize_phone(value):
 
 
 def split_fio(fio_str):
-    """Split 'Фамилия Имя Отчество' into (last, first, patronymic).
+    """Split 'LastName FirstName Patronymic' into (last, first, patronymic).
     Returns (fio, '', '') if less than 2 parts."""
     if not fio_str or not str(fio_str).strip():
         return ("", "", "")

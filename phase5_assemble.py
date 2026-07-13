@@ -52,96 +52,96 @@ PRICE_THRESHOLD = 300  # EUR
 # Map ethalon column index -> canonical field name
 # This replaces the hardcoded in_idx from column_mapping.json
 _ETHALON_FIELD_MAP = {
-    0: FIELD_ORDER_NUM,       # Номер отправления ИМ
-    1: None,                  # Номер пломбы (null)
-    2: FIELD_FIO,             # ФИО получателя
-    3: FIELD_LAST_NAME,       # Фамилия
-    4: FIELD_FIRST_NAME,      # Имя
-    5: FIELD_PATRONYMIC,      # Отчество
-    6: FIELD_INDEX,           # Индекс
-    7: FIELD_REGION,          # Область
-    8: FIELD_CITY,            # Город
-    9: FIELD_ADDRESS,         # Адрес получателя
-    10: FIELD_PHONE,          # Телефон
-    11: FIELD_EMAIL,          # Емейл
-    12: FIELD_PASSPORT_SERIES,  # Серияпаспорта
-    13: FIELD_PASSPORT_NUMBER,  # Номер паспорта
-    14: FIELD_PASSPORT_DATE,    # Дата выдачи
-    15: FIELD_PASSPORT_ISSUER,  # Орган выдачи
-    16: FIELD_BIRTH_DATE,       # Дата рождения
-    17: FIELD_INN,              # ИНН
-    18: FIELD_URL,              # Ссылка на товар
-    19: "llm_name",           # Наименование товара (LLM)
-    20: "llm_code",           # Код ТН ВЭД (LLM)
-    21: FIELD_QUANTITY,         # Количество
-    22: FIELD_UNIT_COST,        # Стоимость ед. товарной позиции
-    23: FIELD_POSITION_COST,    # Стоимость позиции (= unit × quantity)
-    24: FIELD_TOTAL_COST,       # Общая стоимость накладной (посылки)
-    25: FIELD_CURRENCY,         # Валюта
-    26: FIELD_WEIGHT,           # Вес брутто
-    27: FIELD_TOTAL_WEIGHT,     # Общий вес
-    28: FIELD_SENDER,           # Отправитель по AWB
-    29: None,                   # № AWB (null)
-    30: None,                   # Дата AWB (null)
-    31: None,                   # Страна отправления (null)
-    32: None,                   # Торгующая страна (null)
-    33: None,                   # Условия поставки (null)
-    34: None,                   # Код страны получателя (null)
-    35: None,                   # Краткое наименование страны (null)
-    36: None,                   # Код документа (null)
-    37: FIELD_TRACKING,         # Номер накладной СДЭК
+    0: FIELD_ORDER_NUM,       # Shipment No.
+    1: None,                  # Seal No. (null)
+    2: FIELD_FIO,             # Recipient full name
+    3: FIELD_LAST_NAME,       # Last name
+    4: FIELD_FIRST_NAME,      # First name
+    5: FIELD_PATRONYMIC,      # Middle name
+    6: FIELD_INDEX,           # Postal code
+    7: FIELD_REGION,          # Region
+    8: FIELD_CITY,            # City
+    9: FIELD_ADDRESS,         # Recipient address
+    10: FIELD_PHONE,          # Phone
+    11: FIELD_EMAIL,          # Email
+    12: FIELD_PASSPORT_SERIES,  # Passport series
+    13: FIELD_PASSPORT_NUMBER,  # Passport number
+    14: FIELD_PASSPORT_DATE,    # Issue date
+    15: FIELD_PASSPORT_ISSUER,  # Issuing authority
+    16: FIELD_BIRTH_DATE,       # Date of birth
+    17: FIELD_INN,              # Tax ID (TIN)
+    18: FIELD_URL,              # Product URL
+    19: "llm_name",           # Product name (LLM)
+    20: "llm_code",           # HTS code (LLM)
+    21: FIELD_QUANTITY,         # Quantity
+    22: FIELD_UNIT_COST,        # Unit price
+    23: FIELD_POSITION_COST,    # Line total (= unit × quantity)
+    24: FIELD_TOTAL_COST,       # Invoice total (parcel)
+    25: FIELD_CURRENCY,         # Currency
+    26: FIELD_WEIGHT,           # Gross weight
+    27: FIELD_TOTAL_WEIGHT,     # Total weight
+    28: FIELD_SENDER,           # AWB sender
+    29: None,                   # AWB No. (null)
+    30: None,                   # AWB date (null)
+    31: None,                   # Country of origin (null)
+    32: None,                   # Trading country (null)
+    33: None,                   # Delivery terms (null)
+    34: None,                   # Recipient country code (null)
+    35: None,                   # Recipient country short name (null)
+    36: None,                   # Document code (null)
+    37: FIELD_TRACKING,         # Waybill No.
 }
 
 # Ethalon columns that need transforms
 _TRANSFORMS = {
-    22: "number",   # Стоимость ед.
-    23: "number",   # Стоимость позиции
-    24: "number",   # Общая стоимость
-    25: "upper",    # Валюта
-    26: "number",   # Вес брутто
-    27: "number",   # Общий вес
+    22: "number",   # Unit price
+    23: "number",   # Line total
+    24: "number",   # Invoice total
+    25: "upper",    # Currency
+    26: "number",   # Gross weight
+    27: "number",   # Total weight
 }
 
 # Ethalon headers (must match exactly, including trailing spaces)
 _ETHALON_HEADERS = [
-    "Номер отправления ИМ",
-    "Номер пломбы",
-    "ФИО получателя",
-    "Фамилия ",  # trailing space!
-    "Имя",
-    "Отчество",
-    "Индекс",
-    "Область",
-    "Город",
-    "Адрес получателя",
-    "Телефон",
-    "Емейл",
-    "Серияпаспорта",
-    "Номер паспорта",
-    "Дата выдачи",
-    "Орган выдачи",
-    "Дата рождения",
-    "Идентификационный налоговый номер",
-    "Ссылка на товар",
-    "Наименование товара",
-    "Код ТН ВЭД",
-    "Количество единиц товара",
-    "Стоимость ед. товарной позиции",
-    "Стоимость позиции",
-    "Общая стоимость накладной(посылки)",
-    "Валюта Объявленной стоимости товара",
-    "Вес брутто (Вес позиции)",
-    "Общий Вес места (накладной)",
-    "Отправитель по AWB",
-    "№ AWB",
-    "Дата AWB",
-    "Страна отправления",
-    "Торгующая страна",
-    "Условия поставки",
-    "Код страны получателя",
-    "Краткое наименование страны получателя",
-    "Код документа (паспорта)",
-    "Номер накладной СДЭК",
+    "Shipment No.",
+    "Seal No.",
+    "Recipient Full Name",
+    "Last Name",
+    "First Name",
+    "Middle Name",
+    "Postal Code",
+    "Region",
+    "City",
+    "Recipient Address",
+    "Phone",
+    "Email",
+    "Passport Series",
+    "Passport Number",
+    "Issue Date",
+    "Issuing Authority",
+    "Date of Birth",
+    "Tax ID (TIN)",
+    "Product URL",
+    "Product Name",
+    "HTS Code",
+    "Quantity",
+    "Unit Price",
+    "Line Total",
+    "Invoice Total",
+    "Declared Value Currency",
+    "Gross Weight",
+    "Total Weight",
+    "AWB Sender",
+    "AWB No.",
+    "AWB Date",
+    "Country of Origin",
+    "Trading Country",
+    "Delivery Terms",
+    "Recipient Country Code",
+    "Recipient Country",
+    "Document Code",
+    "Waybill No.",
 ]
 
 ET_COL_COUNT = 38
@@ -149,44 +149,44 @@ ET_COL_COUNT = 38
 # Column type map (1-indexed to match spec, converted to 0-indexed internally)
 # None = leave as-is (empty columns), str/int/float = coerce
 _COLUMN_TYPES = {
-    0: str,    # Номер отправления ИМ
-    1: None,   # Номер пломбы
-    2: str,    # ФИО получателя
-    3: str,    # Фамилия
-    4: str,    # Имя
-    5: str,    # Отчество
-    6: str,    # Индекс (always str — may start with 0)
-    7: str,    # Область (fill if available)
-    8: str,    # Город
-    9: str,    # Адрес получателя
-    10: int,   # Телефон (79201385369)
-    11: None,  # Емейл
-    12: str,   # Серияпаспорта (always str — document number)
-    13: str,   # Номер паспорта (always str)
-    14: str,   # Дата выдачи
-    15: str,   # Орган выдачи
-    16: None,  # Дата рождения
-    17: str,   # ИНН (always str — 12 digits, may start with 0)
-    18: str,   # Ссылка на товар
-    19: str,   # Наименование товара
-    20: int,   # Код ТН ВЭД (number: 6109100000)
-    21: int,   # Количество единиц товара
-    22: float, # Стоимость ед. товарной позиции
-    23: float, # Стоимость позиции
-    24: float, # Общая стоимость накладной
-    25: str,   # Валюта (EUR)
-    26: float, # Вес брутто
-    27: float, # Общий Вес места
-    28: None,  # Отправитель по AWB
-    29: None,  # № AWB
-    30: None,  # Дата AWB
-    31: None,  # Страна отправления
-    32: None,  # Торгующая страна
-    33: None,  # Условия поставки
-    34: None,  # Код страны получателя
-    35: None,  # Краткое наименование страны
-    36: None,  # Код документа
-    37: int,   # Номер накладной СДЭК
+    0: str,    # Shipment No.
+    1: None,   # Seal No.
+    2: str,    # Recipient full name
+    3: str,    # Last name
+    4: str,    # First name
+    5: str,    # Middle name
+    6: str,    # Postal code (always str — may start with 0)
+    7: str,    # Region (fill if available)
+    8: str,    # City
+    9: str,    # Recipient address
+    10: int,   # Phone (79201385369)
+    11: None,  # Email
+    12: str,   # Passport series (always str — document number)
+    13: str,   # Passport number (always str)
+    14: str,   # Issue date
+    15: str,   # Issuing authority
+    16: None,  # Date of birth
+    17: str,   # Tax ID / TIN (always str — 12 digits, may start with 0)
+    18: str,   # Product URL
+    19: str,   # Product name
+    20: int,   # HTS code (number: 6109100000)
+    21: int,   # Quantity
+    22: float, # Unit price
+    23: float, # Line total
+    24: float, # Invoice total
+    25: str,   # Currency (EUR)
+    26: float, # Gross weight
+    27: float, # Total weight
+    28: None,  # AWB sender
+    29: None,  # AWB No.
+    30: None,  # AWB date
+    31: None,  # Country of origin
+    32: None,  # Trading country
+    33: None,  # Delivery terms
+    34: None,  # Recipient country code
+    35: None,  # Recipient country short name
+    36: None,  # Document code
+    37: int,   # Waybill No.
 }
 
 
@@ -264,7 +264,7 @@ def _build_row(input_row, p3, fmt):
         except (ValueError, TypeError):
             pass
 
-    # ФИО splitting
+    # Full-name splitting
     if not out[3] or (isinstance(out[3], float) and str(out[3]) == "nan"):
         fio = str(out[2] or "")
         last, first, patronymic = split_fio(fio)
@@ -370,7 +370,7 @@ def run_phase5(
             "_orig_i": row_i,
         })
 
-    # Sort by Код ТН ВЭД (et_idx 20) ascending
+    # Sort by HTS code (et_idx 20) ascending
     output_rows.sort(key=lambda r: r["data"][20] or 0)
     sort_order = [r["_orig_i"] for r in output_rows]
 
@@ -381,7 +381,7 @@ def run_phase5(
     # Write headers (38 standard + optional cols 39-42)
     headers = list(_ETHALON_HEADERS)
     if use_demo_mode:
-        headers.append("Комментарий ИИ")
+        headers.append("AI Comment")
         headers.append("Classifier")
         headers.append("Verifier")
         headers.append("Decider")

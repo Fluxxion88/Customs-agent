@@ -157,15 +157,15 @@ class TaskManager:
                 elif line.startswith("\U0001f7e1"):  # 🟡
                     task.flagged += 1
                 # Detect phase from log content
-                if "Фаза 1" in line:
-                    task.phase = "Fetching URLs"
-                elif "Фаза 1.5" in line:
+                if "Phase 1.5" in line:
                     task.phase = "Extracting data"
-                elif "Фаза 2" in line:
+                elif "Phase 1" in line:
+                    task.phase = "Fetching URLs"
+                elif "Phase 2" in line:
                     task.phase = "Categorizing"
-                elif "Фаза 3" in line or "Фаза 4" in line:
+                elif "Phase 3" in line or "Phase 4" in line:
                     task.phase = "Classifying"
-                elif "Фаза 5" in line:
+                elif "Phase 5" in line:
                     task.phase = "Assembling"
 
             elif event_type == "progress":

@@ -201,7 +201,6 @@ export function RightPanel({
     >
       {/* Stats / Learning metrics (measured together for dynamic height) */}
       <div ref={topRef} className="flex-shrink-0">
-        <LearningMetrics currentRunId={runId ?? null} />
         {false && (
           <div style={{ borderTop: '1px solid #1A2740' }}>
             <CorrectionsUpload />
@@ -221,37 +220,6 @@ export function RightPanel({
 
       {/* Audit */}
       <AuditPanel lang={lang} events={auditEvents} height={hAudit} />
-
-      {/* Feedback compact strip (always visible, fixed height) */}
-      <div data-feedback-area style={{ position: 'relative', flexShrink: 0, visibility: feedbackExpanded ? 'hidden' : 'visible' }}>
-        <ExpertFeedbackPanel
-          mode="compact"
-          onFocusInput={() => setFeedbackExpanded(true)}
-        />
-      </div>
-
-      {/* Feedback overlay (expanded, absolute over console/audit) */}
-      {feedbackExpanded && (
-        <div
-          data-feedback-area
-          style={{
-            position: 'absolute',
-            top: STATS_H,
-            bottom: EXPORT_H,
-            left: 0,
-            right: 0,
-            background: '#0B1120',
-            borderTop: '1px solid #1A2740',
-            borderBottom: '1px solid #1A2740',
-            boxShadow: '0 -4px 20px rgba(0,0,0,0.4)',
-            zIndex: 20,
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          <ExpertFeedbackPanel mode="expanded" />
-        </div>
-      )}
 
       {/* Export button */}
       {task?.status === 'completed' && (

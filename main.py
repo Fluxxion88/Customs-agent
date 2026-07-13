@@ -138,7 +138,7 @@ def main():
                 "name_ru": row_dicts[i].get("name_ru", ""),
                 "confidence": "none",
                 "status": "api_error",
-                "reasoning": "API недоступен, требуется ручная классификация",
+                "reasoning": "API unavailable, manual classification required",
             }
         if all_verify[i] is None:
             raw_code = all_classify[i].get("code")

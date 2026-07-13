@@ -14,18 +14,18 @@ from llm_client import XAIClient
 MAX_PROMPT_CHARS = 120000
 TRUNCATED_SITE_SUMMARY_LEN = 3000
 
-# Заголовок-инструкция для независимого верификатора.
-# Подставляется ПЕРЕД телом правил (classify.txt), чтобы верификатор рассуждал
-# в другом порядке по сравнению с классификатором.
-# Чтобы выключить (A/B-тест без заголовка) — установи VERIFIER_REASONING_HEADER = "".
+# Instruction header for the independent verifier.
+# Prepended BEFORE the rules body (classify.txt) so the verifier reasons
+# in a different order compared to the classifier.
+# To disable (A/B test without the header) — set VERIFIER_REASONING_HEADER = "".
 VERIFIER_REASONING_HEADER = """\
-[Инструкция независимого проверяющего классификатора]
-Ты — независимый проверяющий. Классифицируй товар С НУЛЯ. Никакого ранее предложенного кода не существует — не пытайся его подтвердить. Рассуждай СТРОГО в этом порядке (он намеренно отличается от обычного):
-1) Сначала определи состав и доминирующее волокно (>50%) по карточке и данным страницы.
-2) Затем определи тип изделия.
-3) Затем определи способ изготовления (трикотаж или ткань).
-4) Только после этого выведи код по правилам ниже.
-Применяй те же правила классификации, что приведены далее. Верни код и честную уверенность.
+[Independent reviewing classifier instruction]
+You are an independent reviewer. Classify the product FROM SCRATCH. No previously proposed code exists — do not try to confirm one. Reason STRICTLY in this order (it intentionally differs from the usual one):
+1) First determine the composition and the dominant fiber (>50%) from the item card and page data.
+2) Then determine the product type.
+3) Then determine the construction method (knit or woven).
+4) Only after that output the code according to the rules below.
+Apply the same classification rules given further below. Return a code and an honest confidence.
 
 """
 
@@ -62,14 +62,14 @@ def _format_examples(examples: list[dict]) -> str:
 def _format_extracted_data(item: dict) -> str:
     """Format extracted product data block for LLM prompt. Skips null/empty fields."""
     fields = [
-        ("Состав", item.get("composition", "")),
-        ("Тип товара", item.get("product_type_extracted", "")),
-        ("Трикотаж/ткань", item.get("knit_or_woven", "")),
-        ("Пол", item.get("gender_extracted", "")),
-        ("Возрастная группа", item.get("age_group", "")),
-        ("Размер", item.get("size_hint", "")),
-        ("Материал верха (обувь)", item.get("upper_material", "")),
-        ("Особенности", item.get("key_features", "")),
+        ("Composition", item.get("composition", "")),
+        ("Product type", item.get("product_type_extracted", "")),
+        ("Knit/woven", item.get("knit_or_woven", "")),
+        ("Gender", item.get("gender_extracted", "")),
+        ("Age group", item.get("age_group", "")),
+        ("Size", item.get("size_hint", "")),
+        ("Upper material (footwear)", item.get("upper_material", "")),
+        ("Features", item.get("key_features", "")),
     ]
     lines = []
     for label, val in fields:
@@ -77,7 +77,7 @@ def _format_extracted_data(item: dict) -> str:
             lines.append(f"  {label}: {val}")
     if not lines:
         return ""
-    return "ДАННЫЕ ИЗВЛЕЧЁННЫЕ С САЙТА:\n" + "\n".join(lines)
+    return "DATA EXTRACTED FROM THE SITE:\n" + "\n".join(lines)
 
 
 def _format_items(items: list[dict], max_site_len: int = 0) -> str:
@@ -120,7 +120,7 @@ def _build_user_prompt(items: list[dict], system_prompt: str, rag_block: str = "
     """Build user prompt, truncating site_summary if combined size > MAX_PROMPT_CHARS.
 
     Args:
-        rag_block: optional RAG context block (Б.3) — prepended to user_prompt.
+        rag_block: optional RAG context block (B.3) — prepended to user_prompt.
     """
     user_prompt = _format_items(items)
     if rag_block:
@@ -193,7 +193,7 @@ def verify_batch(client: XAIClient, batch: dict, cancel_check=None, rag_block=No
     rules_body = rules_body.replace("{items}", "")
     system_prompt = VERIFIER_REASONING_HEADER + rules_body
 
-    # RAG-блок: используем готовый (если передан), иначе строим сами (backward compat)
+    # RAG block: use the provided one (if passed), otherwise build it ourselves (backward compat)
     if rag_block is None:
         rag_block = ""
         try:
@@ -209,13 +209,17 @@ def verify_batch(client: XAIClient, batch: dict, cancel_check=None, rag_block=No
     try:
         batch_results = client.call(user_prompt, system_prompt)
     except Exception as e:
-        print(f"  ERROR classifying batch (Grok): {e}")
+        print(f"  ERROR classifying batch (Nebius verifier): {e}")
         return _api_error_results(items)
 
     results = []
     returned_indices = set()
     for res in batch_results:
         idx = res.get("idx")
+        try:
+            idx = int(idx) if idx is not None else None
+        except (ValueError, TypeError):
+            idx = None
         if idx is None:
             continue
         returned_indices.add(idx)
@@ -223,7 +227,7 @@ def verify_batch(client: XAIClient, batch: dict, cancel_check=None, rag_block=No
 
         # Validate code exists in DB (mirrors phase3_classify behavior)
         if not tnved_db.code_exists(code):
-            print(f"  WARNING (Grok): Code {code} for item {idx} not in DB, retrying single...")
+            print(f"  WARNING (Nebius verifier): Code {code} for item {idx} not in DB, retrying single...")
             item = next((it for it in items if it["idx"] == idx), None)
             if item:
                 try:
@@ -232,7 +236,7 @@ def verify_batch(client: XAIClient, batch: dict, cancel_check=None, rag_block=No
                         res = single[0]
                         code = str(res.get("code", "")) if res.get("code") is not None else ""
                     else:
-                        print(f"  WARNING (Grok): Retry also produced invalid code for item {idx}")
+                        print(f"  WARNING (Nebius verifier): Retry also produced invalid code for item {idx}")
                 except Exception:
                     results.append(_make_api_error(item))
                     continue
@@ -265,5 +269,5 @@ def _make_api_error(item: dict) -> dict:
         "name_ru": item.get("name_ru", ""),
         "confidence": "none",
         "status": "api_error",
-        "reasoning": "API недоступен (Grok), требуется ручная классификация",
+        "reasoning": "API unavailable (Nebius verifier), manual classification required",
     }

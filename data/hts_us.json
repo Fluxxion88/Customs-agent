@@ -1,0 +1,111 @@
+{
+  "date": "20260713",
+  "total": 22,
+  "source": "US HTS demo slice (converted from Aristarkh US_HTS_SLICE.json)",
+  "groups": {
+    "33": [
+      {
+        "code": "3303003000",
+        "desc": "Perfumes and toilet waters, containing alcohol"
+      },
+      {
+        "code": "3304200000",
+        "desc": "Eye make-up preparations"
+      },
+      {
+        "code": "3304100000",
+        "desc": "Lip make-up preparations"
+      },
+      {
+        "code": "3304995000",
+        "desc": "Beauty/skin care preparations, other (incl. lip care/treatment, not make-up)"
+      }
+    ],
+    "42": [
+      {
+        "code": "4202221500",
+        "desc": "Handbags, with outer surface of sheeting of plastics or of textile materials"
+      },
+      {
+        "code": "4202219000",
+        "desc": "Handbags, with outer surface of leather"
+      },
+      {
+        "code": "4202923131",
+        "desc": "Travel, sports and similar bags, with outer surface of textile materials, of man-made fibres"
+      }
+    ],
+    "61": [
+      {
+        "code": "6109100004",
+        "desc": "T-shirts, singlets and other vests, knitted, of cotton"
+      },
+      {
+        "code": "6109901007",
+        "desc": "T-shirts, singlets and other vests, knitted, of man-made fibres"
+      },
+      {
+        "code": "6110303053",
+        "desc": "Sweaters, pullovers and similar articles, knitted, of man-made fibres"
+      },
+      {
+        "code": "6110110080",
+        "desc": "Sweaters, pullovers and similar articles, knitted, of wool"
+      }
+    ],
+    "62": [
+      {
+        "code": "6202407511",
+        "desc": "Women's or girls' anoraks, windbreakers, ski-jackets and similar, of man-made fibres"
+      },
+      {
+        "code": "6202302010",
+        "desc": "Women's or girls' anoraks/jackets, of cotton"
+      },
+      {
+        "code": "6201407511",
+        "desc": "Men's or boys' anoraks, windbreakers, ski-jackets and similar, of man-made fibres"
+      }
+    ],
+    "64": [
+      {
+        "code": "6404119020",
+        "desc": "Footwear with outer soles of rubber/plastics and uppers of textile materials, sports/athletic"
+      },
+      {
+        "code": "6403996075",
+        "desc": "Footwear with outer soles of rubber/plastics and uppers of leather"
+      }
+    ],
+    "85": [
+      {
+        "code": "8517620090",
+        "desc": "Machines for the reception, conversion and transmission of voice, images or data, incl. smartwatches (wearable communication/data devices)"
+      }
+    ],
+    "91": [
+      {
+        "code": "9102112530",
+        "desc": "Wrist watches, battery powered, with mechanical display only, base metal case"
+      },
+      {
+        "code": "9102128000",
+        "desc": "Wrist watches, battery powered, with opto-electronic display only"
+      },
+      {
+        "code": "9102217020",
+        "desc": "Wrist watches, automatic winding, base metal case"
+      }
+    ],
+    "95": [
+      {
+        "code": "9503000073",
+        "desc": "Dolls, toys and models; other toys"
+      },
+      {
+        "code": "9503000090",
+        "desc": "Other toys; puzzles, construction sets"
+      }
+    ]
+  }
+}
