@@ -30,7 +30,7 @@ def fetch_one_youcom(query, url=None):
     if not query:
         return SiteData(url_status="no_url")
     try:
-        r = requests.get(YDC_SEARCH_URL, headers={"X-API-Key": YDC_API_KEY},
+        r = requests.get(YDC_SEARCH_URL.strip(), headers={"X-API-Key": YDC_API_KEY.strip()},
                          params={"query": query, "count": YDC_COUNT}, timeout=20)
         r.raise_for_status()
         data = r.json()
